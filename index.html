@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rufon Hub · Tu página digital y directorio de creadores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #e6e4de;
+      --surface: #dcd9d0;
+      --ink: #16171a;
+      --muted: #4f525a;
+      --border: #c5c1b6;
+      --card-bg: #efede8;
+      --pill-bg: #e3ddd0;
+      --accent-warm: #9e733e;
+      --accent-sage: #3f6b5d;
+      --accent-soft: #565a85;
+      --btn-primary-bg: #16171a;
+      --btn-primary-fg: #efede8;
+      --wa-bg: #25d366;
+      --wa-fg: #062411;
+    }
+
+    body.inverted {
+      --bg: #0d0e11;
+      --surface: #14161b;
+      --ink: #ebe9e4;
+      --muted: #989ca6;
+      --border: #242832;
+      --card-bg: #121419;
+      --pill-bg: #1b1915;
+      --accent-warm: #d6b88c;
+      --accent-sage: #7fa99b;
+      --accent-soft: #9b9ec9;
+      --btn-primary-bg: #ebe9e4;
+      --btn-primary-fg: #0d0e11;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 75% 40% at 50% -10%, rgba(214, 184, 140, 0.08), transparent),
+        var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 20px 16px 70px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 12px 18px;
+      border-radius: 16px;
+      margin-bottom: 34px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 17px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .logo-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-sm:hover {
+      border-color: var(--accent-warm);
+    }
+
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 38px;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: var(--pill-bg);
+      color: var(--accent-warm);
+      border: 1px solid var(--border);
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4.5vw, 42px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 15.5px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Barra de búsqueda y filtros */
+    .catalog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .catalog-header h2 {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .catalog-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-input {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      min-width: 220px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-warm);
+    }
+
+    .filter-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      border-color: var(--btn-primary-bg);
+    }
+
+    /* Grid de cuentas creadas */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .hub-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .hub-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-warm);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .card-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--accent-warm);
+    }
+
+    .card-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-role {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-sage);
+    }
+
+    .card-name {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .card-slug {
+      font-size: 11.5px;
+      color: var(--accent-warm);
+      font-weight: 700;
+    }
+
+    .card-bio {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .mini-tournament {
+      background: var(--surface);
+      border: 1px solid rgba(214, 184, 140, 0.35);
+      border-radius: 13px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+    }
+
+    .mini-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 5px;
+    }
+
+    .pill-game {
+      font-size: 10px;
+      font-weight: 800;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--accent-sage);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .pill-alert {
+      font-size: 10px;
+      font-weight: 800;
+      background: var(--pill-bg);
+      color: var(--accent-warm);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .mini-t-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .mini-t-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .btn-mini-alert {
+      width: 100%;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      border: none;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 8px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .btn-mini-alert.active {
+      background: var(--accent-sage);
+      color: #0d0e11;
+    }
+
+    .card-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .social-chip {
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 5px 9px;
+      border-radius: 8px;
+    }
+
+    .social-chip:hover {
+      border-color: var(--accent-soft);
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .btn-wa-card {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--wa-bg);
+      color: var(--wa-fg);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .btn-view-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-view-card:hover {
+      border-color: var(--accent-warm);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      background: var(--card-bg);
+      border: 1px dashed var(--border);
+      border-radius: 20px;
+      padding: 36px 20px;
+      color: var(--muted);
+    }
+
+    /* Modal de tarjeta pública completa */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 70;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .public-modal {
+      width: 100%;
+      max-width: 410px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+    }
+
+    .modal-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-warm);
+    }
+
+    .qr-preview-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .qr-preview-box img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin: 8px auto;
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 90;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-input {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body class="inverted">
+  <div class="container">
+    <nav class="navbar">
+      <a href="index.html" class="brand">
+        <div class="logo-box">R</div>
+        <span>Rufon Hub</span>
+      </a>
+      <div class="nav-actions" id="navActions">
+        <button type="button" class="btn-sm" id="themeBtn" onclick="toggleTheme()">☀ Claro</button>
+        <a href="acceso.html" class="btn-sm">Iniciar sesión</a>
+        <a href="acceso.html" class="btn-primary">Crear mi página · S/ 29</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <span class="hero-pill">Creadores Gamer & Negocios · Link en Bio</span>
+      <h1>Tu tarjeta digital lista para compartir en todas tus redes</h1>
+      <p>Reúne tu WhatsApp, redes sociales, código QR y avisa a tus seguidores horas antes de tus torneos o salas en vivo.</p>
+      <div class="hero-cta">
+        <a href="acceso.html" class="btn-primary" id="heroMainBtn">Crear mi cuenta ahora</a>
+        <a href="#catalogo" class="btn-sm">Explorar perfiles activos</a>
+      </div>
+    </section>
+
+    <section id="catalogo">
+      <div class="catalog-header">
+        <h2>Páginas creadas en Rufon Hub</h2>
+        <div class="catalog-controls">
+          <input type="text" id="searchInput" class="search-input" placeholder="Buscar creador, negocio o juego..." oninput="renderCatalog()" />
+          <button type="button" class="filter-btn active" data-filter="all" onclick="setFilter('all', this)">Todos</button>
+          <button type="button" class="filter-btn" data-filter="gamer" onclick="setFilter('gamer', this)">Gamers</button>
+          <button type="button" class="filter-btn" data-filter="business" onclick="setFilter('business', this)">Negocios</button>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="cardsGrid"></div>
+    </section>
+  </div>
+
+  <!-- Modal de vista completa de tarjeta -->
+  <div class="modal-backdrop" id="profileModal" onclick="closeModalOnBackdrop(event)">
+    <div class="public-modal" id="profileModalContent"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const USERS_KEY = 'rufonhub_users_v1';
+    const SESSION_KEY = 'rufonhub_session_v1';
+    let currentFilter = 'all';
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function normalizeUrl(url) {
+      const trimmed = (url || '').trim();
+      if (!trimmed) return '#';
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return 'https://' + trimmed;
+    }
+
+    function getInitials(name) {
+      const parts = String(name || 'RH').trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function ensureSeedProfiles() {
+      let users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+      if (users.length === 0) {
+        users = [
+          {
+            id: 'demo_rufon',
+            accountCreated: true,
+            role: 'gamer',
+            name: 'Rufon_Tiktok',
+            slug: 'rufontiktok',
+            bio: 'Directos, salas privadas con subs y torneos de la comunidad.',
+            whatsapp: '51999999999',
+            avatar: '',
+            socials: [
+              { network: 'TikTok', url: 'https://tiktok.com/@rufon_tiktok' },
+              { network: 'Kick', url: 'https://kick.com' },
+              { network: 'Instagram', url: 'https://instagram.com' }
+            ],
+            qrConfig: {
+              enabled: true,
+              phone: '999 888 777',
+              description: 'Escanea para inscripciones o apoyo al canal.',
+              image: ''
+            },
+            tournament: {
+              active: true,
+              title: 'Torneo Relámpago 4v4 · Premio S/ 50',
+              game: 'Free Fire',
+              dateTime: '2026-12-05T20:00',
+              notifyHoursBefore: 2
+            }
+          }
+        ];
+        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      }
+      return users;
+    }
+
+    function updateNavbarForSession() {
+      const rawSession = localStorage.getItem(SESSION_KEY);
+      if (!rawSession) return;
+      const user = JSON.parse(rawSession);
+      const nav = document.getElementById('navActions');
+      nav.innerHTML = `
+        <button type="button" class="btn-sm" id="themeBtn" onclick="toggleTheme()">☀ Claro</button>
+        <a href="panel.html" class="btn-primary">Ir a mi panel (${escapeHtml(user.name || user.slug)})</a>
+      `;
+      const heroBtn = document.getElementById('heroMainBtn');
+      if (heroBtn) {
+        heroBtn.href = 'panel.html';
+        heroBtn.textContent = 'Editar mi página en el panel';
+      }
+    }
+
+    function setFilter(filter, btnEl) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderCatalog();
+    }
+
+    function getAllVisibleUsers() {
+      const stored = ensureSeedProfiles();
+      const sessionRaw = localStorage.getItem(SESSION_KEY);
+      if (sessionRaw) {
+        const sessionUser = JSON.parse(sessionRaw);
+        const idx = stored.findIndex(u => u.id === sessionUser.id);
+        if (idx !== -1) {
+          stored[idx] = sessionUser;
+        } else {
+          stored.unshift(sessionUser);
+        }
+      }
+      return stored.filter(u => u.accountCreated !== false);
+    }
+
+    function renderCatalog() {
+      const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const users = getAllVisibleUsers();
+
+      const filtered = users.filter(u => {
+        if (currentFilter !== 'all' && u.role !== currentFilter) return false;
+        if (!query) return true;
+        const text = [
+          u.name,
+          u.slug,
+          u.bio,
+          u.tournament && u.tournament.game,
+          u.tournament && u.tournament.title
+        ].filter(Boolean).join(' ').toLowerCase();
+        return text.includes(query);
+      });
+
+      const grid = document.getElementById('cardsGrid');
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <p style="font-weight:700;margin-bottom:8px;">No se encontraron perfiles con ese filtro.</p>
+            <a href="acceso.html" class="btn-primary">Crear mi página ahora</a>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(u => {
+        const wa = String(u.whatsapp || '51999999999').replace(/\D/g, '');
+        const waLink = `https://wa.me/${wa}?text=${encodeURIComponent('Hola ' + (u.name || '') + ', vi tu página en Rufon Hub.')}`;
+        const avatarHtml = u.avatar
+          ? `<img src="${u.avatar}" alt="${escapeHtml(u.name)}" />`
+          : escapeHtml(getInitials(u.name));
+
+        const isGamer = u.role === 'gamer' && u.tournament && u.tournament.title;
+        const tournamentHtml = isGamer ? `
+          <div class="mini-tournament">
+            <div class="mini-pills">
+              <span class="pill-game">${escapeHtml(u.tournament.game || 'Juego')}</span>
+              <span class="pill-alert">🔔 Aviso ${Number(u.tournament.notifyHoursBefore || 2)}h antes</span>
+            </div>
+            <div class="mini-t-title">${escapeHtml(u.tournament.title)}</div>
+            <div class="mini-t-meta">${u.tournament.dateTime ? 'Inicio: ' + escapeHtml(u.tournament.dateTime.replace('T', ' ')) : 'Hora por confirmar'}</div>
+            <button type="button" class="btn-mini-alert" onclick="activateAlert(this, '${escapeHtml(u.name)}', '${escapeHtml(u.tournament.title)}', ${Number(u.tournament.notifyHoursBefore || 2)})">
+              🔔 Activar recordatorio
+            </button>
+          </div>
+        ` : '';
+
+        const socials = Array.isArray(u.socials) ? u.socials.slice(0, 4) : [];
+        const socialsHtml = socials.length ? `
+          <div class="card-socials">
+            ${socials.map(s => `<a href="${escapeHtml(normalizeUrl(s.url))}" target="_blank" rel="noopener" class="social-chip">${escapeHtml(s.network)} ↗</a>`).join('')}
+          </div>
+        ` : '';
+
+        return `
+          <article class="hub-card">
+            <div>
+              <div class="card-top">
+                <div class="card-avatar">${avatarHtml}</div>
+                <div>
+                  <div class="card-role">${u.role === 'gamer' ? 'Creador Gamer' : 'Negocio / Servicio'}</div>
+                  <h3 class="card-name">${escapeHtml(u.name || 'Sin nombre')}</h3>
+                  <div class="card-slug">rufonhub.com/${escapeHtml(u.slug || '')}</div>
+                </div>
+              </div>
+              <p class="card-bio">${escapeHtml(u.bio || '')}</p>
+              ${tournamentHtml}
+              ${socialsHtml}
+            </div>
+            <div class="card-actions">
+              <a href="${waLink}" target="_blank" rel="noopener" class="btn-wa-card">WhatsApp</a>
+              <button type="button" class="btn-view-card" onclick="openPublicProfile('${escapeHtml(u.slug)}')">Ver tarjeta</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openPublicProfile(slug) {
+      const users = getAllVisibleUsers();
+      const u = users.find(item => item.slug === slug);
+      if (!u) return;
+
+      const wa = String(u.whatsapp || '51999999999').replace(/\D/g, '');
+      const waLink = `https://wa.me/${wa}?text=${encodeURIComponent('Hola ' + (u.name || '') + ', vi tu página en Rufon Hub.')}`;
+      const avatarHtml = u.avatar
+        ? `<img src="${u.avatar}" alt="${escapeHtml(u.name)}" />`
+        : escapeHtml(getInitials(u.name));
+
+      const isGamer = u.role === 'gamer' && u.tournament && u.tournament.title;
+      const tournamentBlock = isGamer ? `
+        <div class="mini-tournament">
+          <div class="mini-pills">
+            <span class="pill-game">${escapeHtml(u.tournament.game || 'Juego')}</span>
+            <span class="pill-alert">🔔 Alerta ${Number(u.tournament.notifyHoursBefore || 2)}h antes</span>
+          </div>
+          <div class="mini-t-title">${escapeHtml(u.tournament.title)}</div>
+          <div class="mini-t-meta">${u.tournament.dateTime ? 'Inicio: ' + escapeHtml(u.tournament.dateTime.replace('T', ' ')) : 'Hora por confirmar'}</div>
+          <button type="button" class="btn-mini-alert" onclick="activateAlert(this, '${escapeHtml(u.name)}', '${escapeHtml(u.tournament.title)}', ${Number(u.tournament.notifyHoursBefore || 2)})">
+            🔔 Activar recordatorio
+          </button>
+        </div>
+      ` : '';
+
+      const socials = Array.isArray(u.socials) ? u.socials : [];
+      const socialsBlock = socials.length ? `
+        <div class="card-socials" style="margin-top:12px;">
+          ${socials.map(s => `<a href="${escapeHtml(normalizeUrl(s.url))}" target="_blank" rel="noopener" class="social-chip">${escapeHtml(s.network)} ↗</a>`).join('')}
+        </div>
+      ` : '';
+
+      const hasQr = u.qrConfig && u.qrConfig.enabled;
+      const qrBlock = hasQr ? `
+        <div class="qr-preview-box">
+          <div style="font-size:12px;font-weight:800;">Código QR</div>
+          ${u.qrConfig.phone ? `<div style="font-size:13px;font-weight:800;color:var(--accent-warm);margin-top:2px;">${escapeHtml(u.qrConfig.phone)}</div>` : ''}
+          ${u.qrConfig.image ? `<img src="${u.qrConfig.image}" alt="QR" />` : '<div style="font-size:11.5px;color:var(--muted);margin:8px 0;">QR disponible</div>'}
+          ${u.qrConfig.description ? `<p style="font-size:12px;color:var(--muted);">${escapeHtml(u.qrConfig.description)}</p>` : ''}
+        </div>
+      ` : '';
+
+      document.getElementById('profileModalContent').innerHTML = `
+        <div class="modal-top-bar">
+          <span>rufonhub.com/${escapeHtml(u.slug)}</span>
+          <button type="button" class="btn-sm" onclick="closeProfileModal()">✕ Cerrar</button>
+        </div>
+        <div class="card-top">
+          <div class="card-avatar">${avatarHtml}</div>
+          <div>
+            <div class="card-role">${u.role === 'gamer' ? 'Creador Gamer' : 'Negocio / Servicio'}</div>
+            <h3 class="card-name">${escapeHtml(u.name)}</h3>
+          </div>
+        </div>
+        <p class="card-bio">${escapeHtml(u.bio || '')}</p>
+        ${tournamentBlock}
+        <a href="${waLink}" target="_blank" rel="noopener" class="btn-wa-card" style="padding:12px;font-size:13.5px;">Contactar por WhatsApp</a>
+        ${socialsBlock}
+        ${qrBlock}
+      `;
+
+      document.getElementById('profileModal').classList.add('open');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'profileModal') closeProfileModal();
+    }
+
+    function activateAlert(btn, creatorName, title, hrs) {
+      btn.classList.add('active');
+      btn.textContent = `✓ Aviso activado (${hrs}h antes)`;
+      if ('Notification' in window) {
+        Notification.requestPermission().then(perm => {
+          if (perm === 'granted') {
+            new Notification(`Rufon Hub · ${creatorName}`, {
+              body: `Te avisaremos ${hrs}h antes de "${title}".`
+            });
+          }
+        });
+      }
+      showToast(`Recordatorio activado (${hrs}h antes)`);
+    }
+
+    function toggleTheme() {
+      const isInv = document.body.classList.toggle('inverted');
+      const btn = document.getElementById('themeBtn');
+      if (btn) btn.textContent = isInv ? '☀ Claro' : '☾ Oscuro';
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    updateNavbarForSession();
+    renderCatalog();
+
+    const params = new URLSearchParams(window.location.search);
+    const directSlug = params.get('u');
+    if (directSlug) {
+      openPublicProfile(directSlug);
+    }
+  </script>
+</body>
+</html>

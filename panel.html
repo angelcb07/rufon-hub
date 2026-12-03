@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Panel | Rufon Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #e6e4de;
+      --surface: #dcd9d0;
+      --ink: #16171a;
+      --muted: #4f525a;
+      --border: #c5c1b6;
+      --card-bg: #efede8;
+      --pill-bg: #e3ddd0;
+      --accent-warm: #9e733e;
+      --accent-sage: #3f6b5d;
+      --accent-soft: #565a85;
+      --btn-primary-bg: #16171a;
+      --btn-primary-fg: #efede8;
+      --wa-bg: #25d366;
+      --wa-fg: #062411;
+    }
+
+    body.inverted {
+      --bg: #0d0e11;
+      --surface: #14161b;
+      --ink: #ebe9e4;
+      --muted: #989ca6;
+      --border: #242832;
+      --card-bg: #121419;
+      --pill-bg: #1b1915;
+      --accent-warm: #d6b88c;
+      --accent-sage: #7fa99b;
+      --accent-soft: #9b9ec9;
+      --btn-primary-bg: #ebe9e4;
+      --btn-primary-fg: #0d0e11;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 75% 40% at 50% -10%, rgba(214, 184, 140, 0.08), transparent),
+        var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 20px 16px 60px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .container.created-mode {
+      max-width: 880px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .logo-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-sm:hover {
+      border-color: var(--accent-warm);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .grid.created-grid {
+      grid-template-columns: 0.95fr 1.05fr;
+    }
+
+    .editor-col.hidden {
+      display: none;
+    }
+
+    .side-manage-col {
+      display: none;
+    }
+
+    .side-manage-col.visible {
+      display: block;
+    }
+
+    .box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .box h2 {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .box p.sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .toggle-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .toggle-check input {
+      accent-color: var(--accent-sage);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .link-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      flex-wrap: wrap;
+    }
+
+    .link-banner span {
+      color: var(--accent-warm);
+      word-break: break-all;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent-warm);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .action-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .input, textarea, select {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .input:focus, textarea:focus, select:focus {
+      border-color: var(--accent-warm);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .avatar-upload-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .avatar-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent-warm);
+    }
+
+    .avatar-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .qr-upload-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 13px;
+    }
+
+    .qr-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .qr-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .social-row {
+      display: grid;
+      grid-template-columns: 125px 1fr auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 9px;
+    }
+
+    .btn-remove {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-remove:hover {
+      border-color: #c94a4a;
+      color: #c94a4a;
+    }
+
+    .btn-add {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    .btn-add:hover {
+      border-color: var(--accent-warm);
+    }
+
+    .btn-save {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      border: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 12px 16px;
+      border-radius: 11px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* Tarjeta / Vista previa */
+    .preview-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px 18px;
+      position: sticky;
+      top: 16px;
+    }
+
+    .card-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .prev-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent-sage);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .btn-edit-pencil {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-edit-pencil.visible {
+      display: inline-flex;
+    }
+
+    .btn-edit-pencil:hover {
+      border-color: var(--accent-warm);
+      transform: translateY(-1px);
+    }
+
+    .prev-top-profile {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 12px;
+    }
+
+    .prev-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent-warm);
+    }
+
+    .prev-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .badge-role {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-sage);
+      margin-bottom: 2px;
+    }
+
+    .p-name {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .p-bio {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .tournament-card {
+      background: var(--surface);
+      border: 1px solid rgba(214, 184, 140, 0.4);
+      border-radius: 15px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .t-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: var(--pill-bg);
+      color: var(--accent-warm);
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      margin-right: 4px;
+    }
+
+    .t-game-pill {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--accent-sage);
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .t-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .t-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .btn-notify {
+      width: 100%;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      border: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-notify.subscribed {
+      background: var(--accent-sage);
+      color: #0d0e11;
+    }
+
+    .p-wa {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--wa-bg);
+      color: var(--wa-fg);
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 12px;
+      border-radius: 11px;
+      margin-bottom: 9px;
+    }
+
+    .btn-qr-open {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 11px;
+      cursor: pointer;
+      margin-bottom: 14px;
+      transition: border-color 0.15s ease;
+    }
+
+    .btn-qr-open:hover {
+      border-color: var(--accent-warm);
+    }
+
+    .prev-socials-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .prev-socials {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .prev-social-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 8px;
+      border-radius: 10px;
+      transition: border-color 0.15s ease;
+    }
+
+    .prev-social-btn:hover {
+      border-color: var(--accent-soft);
+    }
+
+    .prev-empty {
+      grid-column: 1 / -1;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      padding: 8px;
+    }
+
+    /* Modal QR */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .modal-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .modal-num {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--accent-warm);
+      margin-bottom: 12px;
+    }
+
+    .modal-qr-frame {
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .modal-qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .grid, .grid.created-grid, .row-2 {
+        grid-template-columns: 1fr;
+      }
+      .social-row {
+        grid-template-columns: 110px 1fr auto;
+      }
+      .preview-card {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body class="inverted">
+  <div class="container" id="mainContainer">
+    <header class="topbar">
+      <a href="index.html" class="brand">
+        <div class="logo-box">R</div>
+        <span>Rufon Hub · Panel</span>
+      </a>
+      <div class="top-actions">
+        <button type="button" class="btn-sm" id="themeBtn" onclick="toggleTheme()">☀ Claro</button>
+        <button type="button" class="btn-sm" onclick="logout()">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <div class="grid" id="panelGrid">
+      <div class="editor-col" id="editorCol">
+        <!-- Datos de perfil -->
+        <div class="box">
+          <h2>Tu página pública</h2>
+          <p class="sub">Comparte este enlace en tu bio de TikTok, Instagram, Kick o WhatsApp.</p>
+
+          <div class="link-banner">
+            <span id="publicLinkLabel">rufonhub.com/usuario</span>
+            <button type="button" class="btn-sm" onclick="copyPublicLink()">Copiar enlace</button>
+          </div>
+
+          <div class="avatar-upload-box">
+            <div class="avatar-thumb" id="avatarThumbBox">RH</div>
+            <div style="flex:1;">
+              <label for="avatarFileInput" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Foto de perfil</label>
+              <input type="file" id="avatarFileInput" accept="image/*" class="input" style="padding:7px;" onchange="handleAvatarFile(event)" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="editName">Nombre visible</label>
+            <input type="text" id="editName" class="input" oninput="syncPreview()" />
+          </div>
+
+          <div class="field">
+            <label for="editBio">Descripción / Bio corta</label>
+            <textarea id="editBio" rows="2" oninput="syncPreview()"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="editWa">WhatsApp (con código de país)</label>
+            <input type="text" id="editWa" class="input" placeholder="51999999999" oninput="syncPreview()" />
+          </div>
+
+          <button type="button" class="btn-save" onclick="saveProfile()">Guardar y crear cuenta</button>
+        </div>
+
+        <!-- QR opcional y breve descripción -->
+        <div class="box">
+          <div class="box-head">
+            <h2>¿Deseas colocar un QR?</h2>
+            <label class="toggle-check">
+              <input type="checkbox" id="qrEnabled" onchange="syncPreview()" />
+              <span>Mostrar QR</span>
+            </label>
+          </div>
+          <p class="sub">Activa si deseas agregar un código QR y una breve descripción para tus visitantes.</p>
+
+          <div id="qrFields">
+            <div class="qr-upload-box">
+              <div class="qr-thumb" id="qrThumbBox">Sin QR</div>
+              <div style="flex:1;">
+                <label for="qrFileInput" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Imagen del QR</label>
+                <input type="file" id="qrFileInput" accept="image/*" class="input" style="padding:7px;" onchange="handleQrFile(event)" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="editQrRef">Dato o referencia rápida (opcional)</label>
+              <input type="text" id="editQrRef" class="input" placeholder="Ej. Alias, cuenta o número" oninput="syncPreview()" />
+            </div>
+
+            <div class="field">
+              <label for="editQrDesc">Breve descripción</label>
+              <textarea id="editQrDesc" rows="2" placeholder="Escribe una breve descripción de para qué sirve este QR." oninput="syncPreview()"></textarea>
+            </div>
+          </div>
+
+          <button type="button" class="btn-save" onclick="saveProfile()">Guardar QR</button>
+        </div>
+
+        <!-- Redes sociales -->
+        <div class="box">
+          <h2>Tus redes sociales</h2>
+          <p class="sub">Agrega los enlaces de tus redes o canal para que aparezcan en tu tarjeta.</p>
+
+          <div id="socialsEditorList"></div>
+
+          <button type="button" class="btn-add" onclick="addSocialRow()">+ Agregar otra red social</button>
+          <button type="button" class="btn-save" onclick="saveProfile()">Guardar redes</button>
+        </div>
+
+        <!-- Programar Torneo y Notificación (para creadores) -->
+        <div class="box" id="tournamentBox">
+          <h2>Torneo / Sala con Notificación</h2>
+          <p class="sub">Elige el juego del catálogo, define la hora de inicio y configura cuántas horas antes avisar a tus suscriptores.</p>
+
+          <div class="field">
+            <label for="tTitle">Título del torneo o sala</label>
+            <input type="text" id="tTitle" class="input" placeholder="Ej. Torneo 4v4 · Premio S/ 50" oninput="syncPreview()" />
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="tGameSelect">Catálogo de juegos</label>
+              <select id="tGameSelect" onchange="handleGameSelectChange()">
+                <option value="Free Fire">Free Fire</option>
+                <option value="Roblox">Roblox</option>
+                <option value="Minecraft">Minecraft</option>
+                <option value="Fortnite">Fortnite</option>
+                <option value="Rocket League">Rocket League</option>
+                <option value="Clash Royale">Clash Royale</option>
+                <option value="Brawl Stars">Brawl Stars</option>
+                <option value="Call of Duty">Call of Duty</option>
+                <option value="FC / eFootball">FC / eFootball</option>
+                <option value="Valorant">Valorant</option>
+                <option value="League of Legends">League of Legends</option>
+                <option value="Otro">Otro juego...</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tNotifyHours">Avisar cuántas horas antes</label>
+              <select id="tNotifyHours" onchange="syncPreview()">
+                <option value="1">1 hora antes</option>
+                <option value="2" selected>2 horas antes</option>
+                <option value="3">3 horas antes</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" id="customGameField" style="display:none;">
+            <label for="tCustomGame">Escribe el nombre del juego</label>
+            <input type="text" id="tCustomGame" class="input" placeholder="Ej. Apex Legends, Stumble Guys..." oninput="syncPreview()" />
+          </div>
+
+          <div class="field">
+            <label for="tDateTime">Fecha y hora de inicio</label>
+            <input type="datetime-local" id="tDateTime" class="input" oninput="syncPreview()" />
+          </div>
+
+          <button type="button" class="btn-save" onclick="saveProfile()">Actualizar torneo y alertas</button>
+        </div>
+      </div>
+
+      <!-- Tarjeta ya creada / Vista previa -->
+      <aside class="preview-card" id="previewCard">
+        <div class="card-header-bar">
+          <div class="prev-status-pill" id="prevCreatedPill">● Cuenta creada y activa</div>
+          <button type="button" class="btn-edit-pencil" id="editPencilBtn" onclick="enterEditMode()" title="Editar cuenta">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+              <path d="m15 5 4 4"/>
+            </svg>
+            <span>Editar</span>
+          </button>
+        </div>
+
+        <div class="prev-top-profile">
+          <div class="prev-avatar" id="prevAvatar">RH</div>
+          <div>
+            <div class="badge-role" id="prevRole">CREADOR GAMER</div>
+            <h3 class="p-name" id="prevName">Nombre</h3>
+          </div>
+        </div>
+        <p class="p-bio" id="prevBio">Bio del perfil</p>
+
+        <div class="tournament-card" id="prevTournamentCard">
+          <div>
+            <span class="t-game-pill" id="prevGamePill">Free Fire</span>
+            <span class="t-tag" id="prevNotifyBadge">🔔 Aviso 2h antes</span>
+          </div>
+          <div class="t-title" id="prevTTitle">Torneo Relámpago</div>
+          <div class="t-meta" id="prevTMeta">Inicio por definir</div>
+          <button type="button" class="btn-notify" id="testNotifyBtn" onclick="testSubscriberNotification()">
+            🔔 Activar recordatorio (Probar alerta)
+          </button>
+        </div>
+
+        <a href="#" id="prevWaBtn" target="_blank" rel="noopener" class="p-wa">Contactar por WhatsApp</a>
+
+        <button type="button" class="btn-qr-open" id="prevQrBtn" onclick="openQrModal()">
+          Ver código QR
+        </button>
+
+        <div class="prev-socials-title">Redes en tu tarjeta</div>
+        <div class="prev-socials" id="prevSocialsGrid"></div>
+      </aside>
+
+      <!-- Columna lateral de gestión cuando la cuenta ya está creada -->
+      <div class="side-manage-col" id="sideManageCol">
+        <div class="box">
+          <div class="box-head">
+            <h2>Compartir y gestionar</h2>
+            <label class="toggle-check">
+              <input type="checkbox" id="publicVisibleToggle" checked onchange="togglePublicVisibility()" />
+              <span>Visible en catálogo</span>
+            </label>
+          </div>
+          <p class="sub">Tu tarjeta ya está configurada. Usa estos accesos rápidos para compartirla o revisarla.</p>
+
+          <div class="link-banner">
+            <span id="manageLinkLabel">rufonhub.com/usuario</span>
+            <button type="button" class="btn-sm" onclick="copyPublicLink()">Copiar enlace</button>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-val" id="statSocialsCount">0</div>
+              <div class="stat-lbl">Redes</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="statQrStatus">No</div>
+              <div class="stat-lbl">QR activo</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="statPlanPrice">S/ 29</div>
+              <div class="stat-lbl">Plan página</div>
+            </div>
+          </div>
+
+          <div class="action-row-2">
+            <button type="button" class="btn-sm" style="justify-content:center;padding:10px;" onclick="enterEditMode()">
+              ✎ Editar perfil
+            </button>
+            <a href="index.html#catalogo" class="btn-save" style="text-align:center;text-decoration:none;padding:10px 12px;font-size:12.5px;">
+              Ver en catálogo →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal para ver el QR -->
+  <div class="modal-backdrop" id="qrModal" onclick="closeQrModalOnBackdrop(event)">
+    <div class="modal-card">
+      <h3>Código QR</h3>
+      <div class="modal-num" id="modalQrNum"></div>
+      <div class="modal-qr-frame" id="modalQrFrame">Sin imagen de QR</div>
+      <p class="modal-desc" id="modalQrDesc"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-sm" onclick="copyQrRef()">Copiar dato</button>
+        <button type="button" class="btn-save" style="padding:8px 12px;font-size:12px;" onclick="closeQrModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const USERS_KEY = 'rufonhub_users_v1';
+    const SESSION_KEY = 'rufonhub_session_v1';
+    let currentUser = null;
+    let avatarImageData = '';
+    let qrImageData = '';
+
+    const knownGames = [
+      'Free Fire',
+      'Roblox',
+      'Minecraft',
+      'Fortnite',
+      'Rocket League',
+      'Clash Royale',
+      'Brawl Stars',
+      'Call of Duty',
+      'FC / eFootball',
+      'Valorant',
+      'League of Legends'
+    ];
+
+    const defaultSocials = [
+      { network: 'TikTok', url: 'https://tiktok.com/@rufon_tiktok' },
+      { network: 'Kick', url: 'https://kick.com' },
+      { network: 'Instagram', url: 'https://instagram.com' },
+      { network: 'YouTube', url: 'https://youtube.com' }
+    ];
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function normalizeUrl(url) {
+      const trimmed = (url || '').trim();
+      if (!trimmed) return '#';
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return 'https://' + trimmed;
+    }
+
+    function getInitials(name) {
+      const parts = String(name || 'RH').trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function getSelectedGameName() {
+      const sel = document.getElementById('tGameSelect').value;
+      if (sel === 'Otro') {
+        return document.getElementById('tCustomGame').value.trim() || 'Otro juego';
+      }
+      return sel;
+    }
+
+    function handleGameSelectChange() {
+      const sel = document.getElementById('tGameSelect').value;
+      document.getElementById('customGameField').style.display = sel === 'Otro' ? 'block' : 'none';
+      syncPreview();
+    }
+
+    function updateManageSummary() {
+      if (!currentUser) return;
+      document.getElementById('manageLinkLabel').textContent = `rufonhub.com/${currentUser.slug}`;
+      document.getElementById('publicVisibleToggle').checked = currentUser.visibleInCatalog !== false;
+      const socialsCount = Array.isArray(currentUser.socials) ? currentUser.socials.length : 0;
+      document.getElementById('statSocialsCount').textContent = String(socialsCount);
+      document.getElementById('statQrStatus').textContent = (currentUser.qrConfig && currentUser.qrConfig.enabled) ? 'Sí' : 'No';
+    }
+
+    function persistCurrentUser() {
+      localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+      const users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+      const idx = users.findIndex(u => u.id === currentUser.id);
+      if (idx !== -1) {
+        users[idx] = currentUser;
+        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      }
+    }
+
+    function togglePublicVisibility() {
+      if (!currentUser) return;
+      const checked = document.getElementById('publicVisibleToggle').checked;
+      currentUser.visibleInCatalog = checked;
+      persistCurrentUser();
+      showToast(checked ? 'Perfil visible en el catálogo' : 'Perfil oculto del catálogo');
+    }
+
+    function setViewMode(showCreatedLayout) {
+      const container = document.getElementById('mainContainer');
+      const grid = document.getElementById('panelGrid');
+      const editorCol = document.getElementById('editorCol');
+      const sideManage = document.getElementById('sideManageCol');
+      const editBtn = document.getElementById('editPencilBtn');
+      const statusPill = document.getElementById('prevCreatedPill');
+
+      container.classList.toggle('created-mode', showCreatedLayout);
+      grid.classList.toggle('created-grid', showCreatedLayout);
+      editorCol.classList.toggle('hidden', showCreatedLayout);
+      sideManage.classList.toggle('visible', showCreatedLayout);
+      editBtn.classList.toggle('visible', showCreatedLayout);
+      statusPill.style.display = showCreatedLayout ? 'inline-flex' : 'none';
+      if (showCreatedLayout) updateManageSummary();
+    }
+
+    function enterEditMode() {
+      setViewMode(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Modo edición activado');
+    }
+
+    function initPanel() {
+      const raw = localStorage.getItem(SESSION_KEY);
+      if (!raw) {
+        window.location.href = 'acceso.html';
+        return;
+      }
+      currentUser = JSON.parse(raw);
+
+      if (!Array.isArray(currentUser.socials)) {
+        currentUser.socials = [...defaultSocials];
+      }
+      if (currentUser.visibleInCatalog === undefined) {
+        currentUser.visibleInCatalog = true;
+      }
+
+      avatarImageData = currentUser.avatar || '';
+
+      const qrConfig = currentUser.qrConfig || {
+        enabled: false,
+        phone: '',
+        description: '',
+        image: ''
+      };
+
+      qrImageData = qrConfig.image || '';
+
+      document.getElementById('publicLinkLabel').textContent = `rufonhub.com/${currentUser.slug}`;
+      document.getElementById('editName').value = currentUser.name || '';
+      document.getElementById('editBio').value = currentUser.bio || '';
+      document.getElementById('editWa').value = currentUser.whatsapp || '';
+
+      document.getElementById('qrEnabled').checked = Boolean(qrConfig.enabled);
+      document.getElementById('editQrRef').value = qrConfig.phone || '';
+      document.getElementById('editQrDesc').value = qrConfig.description || '';
+
+      renderAvatarPreview();
+      renderQrThumb();
+      renderSocialsEditor(currentUser.socials);
+
+      if (currentUser.role !== 'gamer') {
+        document.getElementById('tournamentBox').style.display = 'none';
+        document.getElementById('prevTournamentCard').style.display = 'none';
+        document.getElementById('prevRole').textContent = 'NEGOCIO / SERVICIO';
+      } else if (currentUser.tournament) {
+        document.getElementById('tTitle').value = currentUser.tournament.title || '';
+        const savedGame = currentUser.tournament.game || 'Free Fire';
+        if (knownGames.includes(savedGame)) {
+          document.getElementById('tGameSelect').value = savedGame;
+          document.getElementById('customGameField').style.display = 'none';
+        } else {
+          document.getElementById('tGameSelect').value = 'Otro';
+          document.getElementById('customGameField').style.display = 'block';
+          document.getElementById('tCustomGame').value = savedGame;
+        }
+        document.getElementById('tDateTime').value = currentUser.tournament.dateTime || '';
+        document.getElementById('tNotifyHours').value = String(currentUser.tournament.notifyHoursBefore || 2);
+      }
+
+      setViewMode(Boolean(currentUser.accountCreated));
+      syncPreview();
+    }
+
+    function handleAvatarFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        avatarImageData = evt.target.result;
+        renderAvatarPreview();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderAvatarPreview() {
+      const name = document.getElementById('editName').value.trim() || 'Rufon Hub';
+      const initials = getInitials(name);
+      const thumb = document.getElementById('avatarThumbBox');
+      const prev = document.getElementById('prevAvatar');
+
+      if (avatarImageData) {
+        thumb.innerHTML = `<img src="${avatarImageData}" alt="Foto de perfil" />`;
+        prev.innerHTML = `<img src="${avatarImageData}" alt="${escapeHtml(name)}" />`;
+      } else {
+        thumb.textContent = initials;
+        prev.textContent = initials;
+      }
+    }
+
+    function handleQrFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        qrImageData = evt.target.result;
+        renderQrThumb();
+        syncPreview();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderQrThumb() {
+      const box = document.getElementById('qrThumbBox');
+      if (qrImageData) {
+        box.innerHTML = `<img src="${qrImageData}" alt="QR" />`;
+      } else {
+        box.textContent = 'Sin QR';
+      }
+    }
+
+    function renderSocialsEditor(list) {
+      const container = document.getElementById('socialsEditorList');
+      const options = ['TikTok', 'Instagram', 'Kick', 'YouTube', 'Discord', 'Facebook'];
+
+      container.innerHTML = list.map((item, idx) => `
+        <div class="social-row" data-index="${idx}">
+          <select class="input s-net" onchange="syncPreview()">
+            ${options.map(op => `<option value="${op}" ${item.network === op ? 'selected' : ''}>${op}</option>`).join('')}
+          </select>
+          <input type="text" class="input s-url" value="${escapeHtml(item.url)}" placeholder="https://tiktok.com/@tuusuario" oninput="syncPreview()" />
+          <button type="button" class="btn-remove" onclick="removeSocialRow(${idx})" title="Quitar">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function collectSocialsFromEditor() {
+      const rows = document.querySelectorAll('#socialsEditorList .social-row');
+      return Array.from(rows).map(row => ({
+        network: row.querySelector('.s-net').value,
+        url: row.querySelector('.s-url').value.trim()
+      })).filter(s => s.url !== '');
+    }
+
+    function addSocialRow() {
+      const current = collectSocialsFromEditor();
+      current.push({ network: 'TikTok', url: '' });
+      renderSocialsEditor(current);
+      syncPreview();
+    }
+
+    function removeSocialRow(index) {
+      const current = collectSocialsFromEditor();
+      current.splice(index, 1);
+      renderSocialsEditor(current);
+      syncPreview();
+    }
+
+    function syncPreview() {
+      const name = document.getElementById('editName').value.trim() || 'Tu Nombre';
+      const bio = document.getElementById('editBio').value.trim() || 'Tu descripción aquí';
+      const wa = document.getElementById('editWa').value.replace(/\D/g, '') || '51999999999';
+
+      const qrOn = document.getElementById('qrEnabled').checked;
+      document.getElementById('qrFields').style.display = qrOn ? 'block' : 'none';
+      document.getElementById('prevQrBtn').style.display = qrOn ? 'block' : 'none';
+
+      document.getElementById('prevName').textContent = name;
+      document.getElementById('prevBio').textContent = bio;
+      renderAvatarPreview();
+      document.getElementById('prevWaBtn').href = `https://wa.me/${wa}?text=${encodeURIComponent('Hola ' + name + ', vi tu página en Rufon Hub.')}`;
+
+      if (currentUser && currentUser.role === 'gamer') {
+        const tTitle = document.getElementById('tTitle').value.trim() || 'Próximo Torneo';
+        const gameName = getSelectedGameName();
+        const tDate = document.getElementById('tDateTime').value;
+        const hrs = document.getElementById('tNotifyHours').value;
+
+        document.getElementById('prevGamePill').textContent = gameName;
+        document.getElementById('prevTTitle').textContent = tTitle;
+        document.getElementById('prevNotifyBadge').textContent = `🔔 Alerta ${hrs}h antes de iniciar`;
+        document.getElementById('prevTMeta').textContent = tDate
+          ? `Inicio: ${tDate.replace('T', ' ')}`
+          : 'Selecciona fecha y hora de inicio';
+      }
+
+      const socials = collectSocialsFromEditor();
+      const grid = document.getElementById('prevSocialsGrid');
+      if (!socials.length) {
+        grid.innerHTML = '<div class="prev-empty">Agrega tus enlaces de TikTok, Kick, IG o YT</div>';
+      } else {
+        grid.innerHTML = socials.map(s => `
+          <a href="${escapeHtml(normalizeUrl(s.url))}" target="_blank" rel="noopener" class="prev-social-btn">
+            ${escapeHtml(s.network)} ↗
+          </a>
+        `).join('');
+      }
+    }
+
+    function openQrModal() {
+      const ref = document.getElementById('editQrRef').value.trim();
+      const desc = document.getElementById('editQrDesc').value.trim();
+
+      const numEl = document.getElementById('modalQrNum');
+      numEl.textContent = ref;
+      numEl.style.display = ref ? 'block' : 'none';
+
+      const descEl = document.getElementById('modalQrDesc');
+      descEl.textContent = desc;
+      descEl.style.display = desc ? 'block' : 'none';
+
+      const frame = document.getElementById('modalQrFrame');
+      if (qrImageData) {
+        frame.innerHTML = `<img src="${qrImageData}" alt="Código QR" />`;
+      } else {
+        frame.textContent = 'Sin imagen de QR';
+      }
+
+      document.getElementById('qrModal').classList.add('open');
+    }
+
+    function closeQrModal() {
+      document.getElementById('qrModal').classList.remove('open');
+    }
+
+    function closeQrModalOnBackdrop(e) {
+      if (e.target.id === 'qrModal') closeQrModal();
+    }
+
+    function copyQrRef() {
+      const val = document.getElementById('editQrRef').value.trim();
+      if (!val) {
+        showToast('No hay dato para copiar');
+        return;
+      }
+      if (navigator.clipboard) navigator.clipboard.writeText(val);
+      showToast('Copiado: ' + val);
+    }
+
+    function saveProfile() {
+      const qrEnabled = document.getElementById('qrEnabled').checked;
+      const qrRef = document.getElementById('editQrRef').value.trim();
+      const qrDesc = document.getElementById('editQrDesc').value.trim();
+
+      currentUser.accountCreated = true;
+      currentUser.avatar = avatarImageData;
+      currentUser.name = document.getElementById('editName').value.trim();
+      currentUser.bio = document.getElementById('editBio').value.trim();
+      currentUser.whatsapp = document.getElementById('editWa').value.trim();
+      currentUser.socials = collectSocialsFromEditor();
+      currentUser.qrConfig = {
+        enabled: qrEnabled,
+        phone: qrRef,
+        description: qrDesc,
+        image: qrImageData
+      };
+
+      if (currentUser.role === 'gamer') {
+        currentUser.tournament = {
+          active: true,
+          title: document.getElementById('tTitle').value.trim(),
+          game: getSelectedGameName(),
+          dateTime: document.getElementById('tDateTime').value,
+          notifyHoursBefore: Number(document.getElementById('tNotifyHours').value)
+        };
+      }
+
+      persistCurrentUser();
+      syncPreview();
+      setViewMode(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('¡Cuenta creada! Toca el lápiz para editar.');
+    }
+
+    function testSubscriberNotification() {
+      const btn = document.getElementById('testNotifyBtn');
+      const hrs = document.getElementById('tNotifyHours').value;
+      const tTitle = document.getElementById('tTitle').value.trim() || 'el torneo';
+      const gameName = getSelectedGameName();
+
+      if ('Notification' in window) {
+        Notification.requestPermission().then(perm => {
+          btn.classList.add('subscribed');
+          btn.textContent = `✓ Recordatorio activado (${hrs}h antes)`;
+          if (perm === 'granted') {
+            new Notification(`Rufon Hub · ${gameName}`, {
+              body: `Te avisaremos ${hrs} horas antes de que empiece "${tTitle}".`
+            });
+          }
+          showToast(`Alerta programada ${hrs}h antes (${gameName})`);
+        });
+      } else {
+        btn.classList.add('subscribed');
+        btn.textContent = `✓ Recordatorio activado (${hrs}h antes)`;
+        showToast(`Alerta programada ${hrs}h antes`);
+      }
+    }
+
+    function copyPublicLink() {
+      const text = `https://rufonhub.com/${currentUser.slug}`;
+      if (navigator.clipboard) navigator.clipboard.writeText(text);
+      showToast('Enlace copiado: ' + text);
+    }
+
+    function logout() {
+      localStorage.removeItem(SESSION_KEY);
+      window.location.href = 'acceso.html';
+    }
+
+    function toggleTheme() {
+      const isInv = document.body.classList.toggle('inverted');
+      document.getElementById('themeBtn').textContent = isInv ? '☀ Claro' : '☾ Oscuro';
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    initPanel();
+  </script>
+</body>
+</html>
