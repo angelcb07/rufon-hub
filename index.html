@@ -52,7 +52,6 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    /* Pantalla de Bienvenida / Puerta de Acceso */
     .entry-gate {
       position: fixed;
       inset: 0;
@@ -67,9 +66,7 @@
       padding: 20px;
     }
 
-    .entry-gate.hidden {
-      display: none;
-    }
+    .entry-gate.hidden { display: none; }
 
     .gate-card {
       width: 100%;
@@ -203,7 +200,6 @@
       color: #ffffff;
     }
 
-    /* Catálogo Principal */
     .wrap { max-width: 1040px; margin: 0 auto; }
 
     .topbar {
@@ -483,7 +479,6 @@
   </style>
 </head>
 <body class="inverted">
-  <!-- Pantalla previa: Iniciar sesión, Registrarse o Invitado -->
   <div class="entry-gate" id="entryGate">
     <div class="gate-card">
       <div class="gate-brand">⚡ RUFON HUB</div>
@@ -548,6 +543,36 @@
     const SESSION_KEY = 'rufonhub_session_v1';
     const GUEST_KEY = 'rufonhub_guest_mode_v1';
 
+    const SEED_PROFILES = [
+      {
+        id: 'seed-rufon',
+        name: 'Rufon_Tiktok',
+        slug: 'rufontiktok',
+        role: 'gamer',
+        bio: 'Directos, salas privadas con subs y torneos de la comunidad.',
+        whatsapp: '51999999999',
+        visibleInCatalog: true,
+        socials: [
+          { network: 'TikTok', url: 'https://tiktok.com' },
+          { network: 'Kick', url: 'https://kick.com' },
+          { network: 'Instagram', url: 'https://instagram.com' }
+        ]
+      },
+      {
+        id: 'seed-marcelo',
+        name: 'Marcelo kbro',
+        slug: 'marcelo',
+        role: 'gamer',
+        bio: 'Creación de contenido, torneos comunitarios y directos.',
+        whatsapp: '51999999999',
+        visibleInCatalog: true,
+        socials: [
+          { network: 'TikTok', url: 'https://tiktok.com' },
+          { network: 'Instagram', url: 'https://instagram.com' }
+        ]
+      }
+    ];
+
     const entryGate = document.getElementById('entryGate');
     const currentUser = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
     const isGuest = sessionStorage.getItem(GUEST_KEY) === '1';
@@ -586,7 +611,18 @@
         .replace(/"/g, '&quot;');
     }
 
-    let allProfiles = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+    function mergeProfiles(primaryList, secondaryList) {
+      const map = new Map();
+      [...(secondaryList || []), ...(primaryList || [])].forEach((item) => {
+        if (!item) return;
+        const key = String(item.id || item.slug || item.name || Math.random()).toLowerCase();
+        map.set(key, { ...map.get(key), ...item });
+      });
+      return Array.from(map.values());
+    }
+
+    const cachedLocal = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+    let allProfiles = cachedLocal.length ? cachedLocal : SEED_PROFILES;
     let activeFilter = 'all';
 
     function renderCards() {
@@ -646,18 +682,22 @@
     }
 
     async function loadCatalog() {
-      if (allProfiles.length) renderCards();
+      renderCards();
       try {
         const snap = await getDocs(collection(db, 'users'));
         const cloudUsers = [];
         snap.forEach((docSnap) => cloudUsers.push({ id: docSnap.id, ...docSnap.data() }));
+
         if (cloudUsers.length) {
-          allProfiles = cloudUsers;
-          localStorage.setItem(USERS_KEY, JSON.stringify(cloudUsers));
+          allProfiles = mergeProfiles(cloudUsers, cachedLocal);
+          localStorage.setItem(USERS_KEY, JSON.stringify(allProfiles));
+          renderCards();
+        } else if (!cachedLocal.length) {
+          allProfiles = SEED_PROFILES;
           renderCards();
         }
       } catch (e) {
-        console.warn('Mostrando catálogo en caché local:', e);
+        console.warn('Mostrando catálogo local / respaldo:', e);
         renderCards();
       }
     }
