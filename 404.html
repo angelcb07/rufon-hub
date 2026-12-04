@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfil | Rufon Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #e6e4de;
+      --surface: #dcd9d0;
+      --ink: #16171a;
+      --muted: #4f525a;
+      --border: #c5c1b6;
+      --card-bg: #efede8;
+      --accent-warm: #9e733e;
+      --accent-sage: #3f6b5d;
+      --gamer-neon: #7c3aed;
+      --gamer-cyan: #0891b2;
+      --btn-primary-bg: #16171a;
+      --btn-primary-fg: #efede8;
+    }
+
+    body.inverted {
+      --bg: #08090d;
+      --surface: #12151e;
+      --ink: #f3f4f8;
+      --muted: #9aa0b2;
+      --border: #232838;
+      --card-bg: #0e1017;
+      --accent-warm: #eab308;
+      --accent-sage: #22d3ee;
+      --gamer-neon: #a855f7;
+      --gamer-cyan: #22d3ee;
+      --btn-primary-bg: #f3f4f8;
+      --btn-primary-fg: #08090d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(circle at 20% 0%, rgba(168, 85, 247, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.12), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px 40px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* Pantalla de Bienvenida / Puerta de Acceso */
+    .entry-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(168, 85, 247, 0.22), transparent 48%),
+        radial-gradient(circle at 80% 85%, rgba(34, 211, 238, 0.18), transparent 48%),
+        #08090d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .entry-gate.hidden { display: none; }
+
+    .gate-card {
+      width: 100%;
+      max-width: 430px;
+      background: #0e1017;
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      border-radius: 28px;
+      padding: 32px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(34, 211, 238, 0.15);
+    }
+
+    .gate-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #a855f7, #22d3ee, #eab308);
+    }
+
+    .gate-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #22d3ee;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .gate-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: #f3f4f8;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .gate-sub {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #9aa0b2;
+      margin-bottom: 22px;
+    }
+
+    .gate-actions { display: flex; flex-direction: column; gap: 11px; }
+
+    .gate-btn-login {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #a855f7, #22d3ee);
+      color: #08090d;
+      text-decoration: none;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 14px 18px;
+      border-radius: 14px;
+    }
+
+    .gate-btn-register {
+      display: block;
+      width: 100%;
+      background: #141824;
+      border: 1px solid rgba(234, 179, 8, 0.55);
+      color: #eab308;
+      text-decoration: none;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 13px 18px;
+      border-radius: 14px;
+    }
+
+    .gate-divider { font-size: 11.5px; color: #6b7280; margin: 2px 0; }
+
+    .gate-btn-guest {
+      width: 100%;
+      background: transparent;
+      border: 1px solid #232838;
+      color: #d1d5db;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .gate-btn-guest:hover { border-color: #22d3ee; color: #ffffff; }
+
+    /* Vista del Perfil */
+    .top-controls {
+      width: 100%;
+      max-width: 470px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .btn-mini {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .bio-page {
+      width: 100%;
+      max-width: 470px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px 24px 26px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .bio-page.gamer-mode {
+      border-color: rgba(168, 85, 247, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 38px rgba(168, 85, 247, 0.14);
+    }
+
+    .bio-page.gamer-mode::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gamer-neon), var(--gamer-cyan), var(--accent-warm));
+    }
+
+    .bio-page.business-mode {
+      border-color: rgba(234, 179, 8, 0.48);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 34px rgba(234, 179, 8, 0.12);
+    }
+
+    .bio-page.business-mode::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent-warm), #22c55e, var(--accent-warm));
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
+    }
+
+    .avatar-hero {
+      width: 96px;
+      height: 96px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(34, 211, 238, 0.18));
+      border: 2px solid var(--gamer-cyan);
+      object-fit: cover;
+      display: grid;
+      place-items: center;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .business-mode .avatar-hero {
+      border-color: var(--accent-warm);
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.22), rgba(34, 197, 94, 0.16));
+    }
+
+    .status-dot {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #22c55e;
+      border: 3px solid var(--card-bg);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+    }
+
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gamer-cyan);
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .business-mode .role-pill {
+      color: var(--accent-warm);
+      background: rgba(234, 179, 8, 0.1);
+      border-color: rgba(234, 179, 8, 0.35);
+    }
+
+    .user-name {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 5px;
+      word-break: break-word;
+    }
+
+    .user-slug {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-warm);
+      margin-bottom: 8px;
+    }
+
+    .user-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-warm);
+      background: rgba(234, 179, 8, 0.1);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      margin-bottom: 10px;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .user-location:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-warm);
+    }
+
+    .avail-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #22c55e;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.32);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .user-bio {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .offers-section {
+      text-align: left;
+      margin-bottom: 18px;
+    }
+
+    .offers-heading {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-warm);
+      margin-bottom: 10px;
+    }
+
+    .offer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 14px;
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .offer-info strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .offer-info span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .offer-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .offer-price {
+      display: block;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-warm);
+      margin-bottom: 5px;
+    }
+
+    .btn-order-mini {
+      display: inline-block;
+      background: #22c55e;
+      color: #051b0d;
+      text-decoration: none;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .tournament-banner {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.14), rgba(234, 179, 8, 0.1));
+      border: 1px solid rgba(234, 179, 8, 0.55);
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .tournament-banner strong {
+      display: block;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 14px;
+      color: var(--accent-warm);
+      margin-bottom: 3px;
+    }
+
+    .tournament-banner span {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      opacity: 0.88;
+    }
+
+    .links-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .social-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      text-decoration: none;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px 16px;
+      border-radius: 14px;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .social-link-btn:hover {
+      transform: translateX(3px);
+      border-color: var(--gamer-cyan);
+    }
+
+    .social-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .social-logo-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .social-logo-badge svg { width: 16px; height: 16px; }
+
+    .btn-wa-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #051b0d;
+      text-decoration: none;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 14px 18px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.25);
+    }
+
+    .btn-share {
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .qr-section {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .qr-section img {
+      max-width: 180px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .powered-footer {
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .powered-footer a {
+      color: var(--accent-warm);
+      font-weight: 800;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body class="inverted">
+  <div class="entry-gate" id="entryGate">
+    <div class="gate-card">
+      <div class="gate-brand">⚡ RUFON HUB</div>
+      <h2 class="gate-title" id="gateTitle">Bienvenido a Rufon Hub</h2>
+      <p class="gate-sub" id="gateSubtitle">Elige cómo deseas ingresar para ver el perfil del creador o emprendedor.</p>
+      <div class="gate-actions">
+        <a href="acceso.html" class="gate-btn-login" id="gateLoginBtn">Iniciar sesión</a>
+        <a href="acceso.html?modo=registro" class="gate-btn-register" id="gateRegisterBtn">Registrarse gratis</a>
+        <div class="gate-divider">o explora sin cuenta</div>
+        <button type="button" class="gate-btn-guest" id="gateGuestBtn">Continuar como invitado →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="top-controls">
+    <a href="index.html" class="btn-mini">← Rufon Hub</a>
+    <button type="button" class="btn-mini" id="themeBtn">☀ Claro</button>
+  </div>
+
+  <main class="bio-page gamer-mode" id="profileContainer">
+    <p style="color:var(--muted);font-size:14px;">Abriendo perfil...</p>
+  </main>
+
+  <footer class="powered-footer">
+    Creado con <a href="index.html">Rufon Hub</a> · Crea tu página aquí
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      query,
+      where,
+      limit,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCx5ujhbEuUX8yGVKlFMfofKGHW4KgZlmI",
+      authDomain: "rufon-hub.firebaseapp.com",
+      projectId: "rufon-hub",
+      storageBucket: "rufon-hub.firebasestorage.app",
+      messagingSenderId: "253567193781",
+      appId: "1:253567193781:web:dfe24fe0e5f1057b4424fc",
+      measurementId: "G-FC3KWN9YME"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const USERS_KEY = 'rufonhub_users_v1';
+    const SESSION_KEY = 'rufonhub_session_v1';
+    const GUEST_KEY = 'rufonhub_guest_mode_v1';
+
+    const entryGate = document.getElementById('entryGate');
+    const loggedUser = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+    const isGuest = sessionStorage.getItem(GUEST_KEY) === '1';
+
+    if (loggedUser || isGuest) {
+      entryGate.classList.add('hidden');
+    } else {
+      const returnUrl = encodeURIComponent(window.location.href);
+      document.getElementById('gateLoginBtn').href = `acceso.html?redirect=${returnUrl}`;
+      document.getElementById('gateRegisterBtn').href = `acceso.html?modo=registro&redirect=${returnUrl}`;
+    }
+
+    document.getElementById('gateGuestBtn').addEventListener('click', () => {
+      sessionStorage.setItem(GUEST_KEY, '1');
+      entryGate.classList.add('hidden');
+    });
+
+    const SOCIAL_LOGOS = {
+      tiktok: {
+        color: '#fe2c55',
+        bg: 'rgba(254, 44, 85, 0.14)',
+        svg: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`
+      },
+      instagram: {
+        color: '#f43f5e',
+        bg: 'rgba(244, 63, 94, 0.14)',
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`
+      },
+      youtube: {
+        color: '#ef4444',
+        bg: 'rgba(239, 68, 68, 0.14)',
+        svg: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`
+      },
+      kick: {
+        color: '#53fc18',
+        bg: 'rgba(83, 252, 24, 0.14)',
+        svg: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h6v5.5L15.5 3H22l-6.5 8.5L22 21h-6.5L10 15.5V21H4V3z"/></svg>`
+      },
+      twitch: {
+        color: '#a855f7',
+        bg: 'rgba(168, 85, 247, 0.14)',
+        svg: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>`
+      },
+      facebook: {
+        color: '#3b82f6',
+        bg: 'rgba(59, 130, 246, 0.14)',
+        svg: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>`
+      },
+      default: {
+        color: '#22d3ee',
+        bg: 'rgba(34, 211, 238, 0.14)',
+        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`
+      }
+    };
+
+    const WHATSAPP_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.76.459 3.477 1.331 4.992L2 22l5.172-1.356A9.927 9.927 0 0 0 12.031 22c5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.172c-.242.68-1.406 1.297-1.938 1.375-.516.078-1.156.109-1.859-.109-.43-.141-.984-.328-1.688-.641-2.969-1.281-4.906-4.266-5.063-4.469-.141-.203-1.203-1.609-1.203-3.063s.766-2.172 1.031-2.469c.266-.297.578-.375.766-.375.188 0 .375.016.547.016.172 0 .406-.063.641.484.234.563.813 1.984.891 2.125.078.141.125.313.031.5-.094.188-.141.313-.281.469-.141.156-.297.359-.422.484-.141.141-.281.297-.125.578.156.281.703 1.156 1.5 1.875 1.031.922 1.906 1.203 2.188 1.344.281.141.453.125.609-.063.156-.188.703-.813.891-1.094.188-.281.375-.234.625-.141.25.094 1.609.766 1.891.906.281.141.469.203.531.328.078.125.078.719-.156 1.391z"/></svg>`;
+
+    function getSocialLogoHtml(networkName) {
+      const key = String(networkName || '').toLowerCase().trim();
+      const item = SOCIAL_LOGOS[key] || SOCIAL_LOGOS.default;
+      return `<span class="social-logo-badge" style="color:${item.color};background:${item.bg};">${item.svg}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getMapsUrl(locationText) {
+      const clean = String(locationText || '').trim();
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(clean)}`;
+    }
+
+    function getRequestedSlug() {
+      const params = new URLSearchParams(window.location.search);
+      const fromQuery = params.get('u');
+      if (fromQuery) return fromQuery.toLowerCase().trim();
+
+      const parts = window.location.pathname.split('/').filter(Boolean);
+      const last = parts[parts.length - 1] || '';
+      if (last && !last.endsWith('.html') && !last.startsWith('404')) {
+        return last.toLowerCase().trim();
+      }
+      return '';
+    }
+
+    function findCachedProfile(slug) {
+      if (loggedUser && (loggedUser.slug || '').toLowerCase() === slug) {
+        return loggedUser;
+      }
+      const localUsers = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+      return localUsers.find((u) => (u.slug || '').toLowerCase() === slug) || null;
+    }
+
+    function renderProfile(profile) {
+      const container = document.getElementById('profileContainer');
+      const isBusiness = profile.role === 'business';
+      container.classList.toggle('business-mode', isBusiness);
+      container.classList.toggle('gamer-mode', !isBusiness);
+      document.title = `${profile.name} (@${profile.slug}) | Rufon Hub`;
+
+      if (profile.name) {
+        document.getElementById('gateTitle').textContent = `Estás visitando a ${profile.name}`;
+        document.getElementById('gateSubtitle').textContent = `Inicia sesión, crea tu propio perfil en Rufon Hub o entra directo como invitado.`;
+      }
+
+      const roleLabel = isBusiness ? '✦ EMPRENDEDOR / SERVICIO' : '⚡ CREADOR GAMER';
+      const initials = (profile.name || 'R').slice(0, 2).toUpperCase();
+      const avatarHtml = profile.avatar
+        ? `<div class="avatar-wrap"><img src="${escapeHtml(profile.avatar)}" alt="${escapeHtml(profile.name)}" class="avatar-hero" /><span class="status-dot" title="Activo"></span></div>`
+        : `<div class="avatar-wrap"><div class="avatar-hero">${escapeHtml(initials)}</div><span class="status-dot" title="Activo"></span></div>`;
+
+      const locationHtml = (isBusiness && profile.location)
+        ? `<a href="${escapeHtml(getMapsUrl(profile.location))}" target="_blank" rel="noopener" class="user-location" title="Abrir en Google Maps">📍 ${escapeHtml(profile.location)} ↗</a>`
+        : '';
+
+      const availHtml = (isBusiness && profile.availability)
+        ? `<div class="avail-badge">● ${escapeHtml(profile.availability)}</div>`
+        : '';
+
+      const cleanWa = String(profile.whatsapp || '51999999999').replace(/\D/g, '');
+      const waLink = `https://wa.me/${cleanWa}?text=${encodeURIComponent('Hola ' + (profile.name || '') + ', vengo desde tu página en Rufon Hub')}`;
+
+      const offersHtml = (isBusiness && Array.isArray(profile.offers) && profile.offers.length)
+        ? `<div class="offers-section">
+             <div class="offers-heading">Productos y Servicios</div>
+             ${profile.offers.map((o) => {
+               const orderMsg = `Hola ${profile.name || ''}, me interesa: ${o.title}${o.price ? ' (' + o.price + ')' : ''}. Vengo de tu Rufon Hub.`;
+               const orderUrl = `https://wa.me/${cleanWa}?text=${encodeURIComponent(orderMsg)}`;
+               return `
+                 <div class="offer-card">
+                   <div class="offer-info">
+                     <strong>${escapeHtml(o.title)}</strong>
+                     ${o.desc ? `<span>${escapeHtml(o.desc)}</span>` : ''}
+                   </div>
+                   <div class="offer-right">
+                     ${o.price ? `<span class="offer-price">${escapeHtml(o.price)}</span>` : ''}
+                     <a href="${orderUrl}" target="_blank" rel="noopener" class="btn-order-mini">Pedir</a>
+                   </div>
+                 </div>
+               `;
+             }).join('')}
+           </div>`
+        : '';
+
+      const tournamentHtml = (!isBusiness && profile.tournament && profile.tournament.active && profile.tournament.title)
+        ? `<div class="tournament-banner">
+             <strong>🏆 ${escapeHtml(profile.tournament.title)}</strong>
+             <span>${escapeHtml(profile.tournament.game || 'Torneo')}</span>
+           </div>`
+        : '';
+
+      const linksHtml = (profile.socials || []).map((s) =>
+        `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener" class="social-link-btn">
+           <span class="social-left">${getSocialLogoHtml(s.network)}<span>${escapeHtml(s.network)}</span></span>
+           <span>${isBusiness ? '↗' : '⚡'}</span>
+         </a>`
+      ).join('');
+
+      const qrHtml = (profile.qrConfig && profile.qrConfig.enabled && profile.qrConfig.image)
+        ? `<div class="qr-section">
+             <div style="font-size:13px;font-weight:800;color:var(--accent-warm);">📲 Pago / Contacto rápido QR</div>
+             ${profile.qrConfig.description ? `<div style="font-size:12.5px;color:var(--muted);margin-top:4px;">${escapeHtml(profile.qrConfig.description)}</div>` : ''}
+             <img src="${escapeHtml(profile.qrConfig.image)}" alt="Código QR" />
+           </div>`
+        : '';
+
+      container.innerHTML = `
+        ${avatarHtml}
+        <div class="role-pill">${roleLabel}</div>
+        <h1 class="user-name">${escapeHtml(profile.name)}</h1>
+        <div class="user-slug">rufonhub.com/${escapeHtml(profile.slug)}</div>
+        ${locationHtml}
+        ${availHtml}
+        <p class="user-bio">${escapeHtml(profile.bio || '')}</p>
+        ${offersHtml}
+        ${tournamentHtml}
+        <div class="links-stack">${linksHtml}</div>
+        <a href="${waLink}" target="_blank" rel="noopener" class="btn-wa-main">${WHATSAPP_SVG}<span>Contactar por WhatsApp</span></a>
+        <button type="button" class="btn-share" id="copyPageBtn">Copiar enlace de esta página</button>
+        ${qrHtml}
+      `;
+
+      document.getElementById('copyPageBtn').addEventListener('click', async () => {
+        await navigator.clipboard.writeText(window.location.href);
+        document.getElementById('copyPageBtn').textContent = '✓ Enlace copiado';
+      });
+    }
+
+    async function loadSingleProfile() {
+      const container = document.getElementById('profileContainer');
+      const slug = getRequestedSlug();
+
+      if (!slug) {
+        container.classList.remove('gamer-mode');
+        container.innerHTML = `
+          <h1 class="user-name">Página no encontrada</h1>
+          <p class="user-bio" style="margin-top:10px;">Vuelve al catálogo principal para explorar creadores y emprendedores.</p>
+          <a href="index.html" class="btn-wa-main" style="background:var(--btn-primary-bg);color:var(--btn-primary-fg);box-shadow:none;">Ir a Rufon Hub</a>
+        `;
+        return;
+      }
+
+      const cached = findCachedProfile(slug);
+      if (cached) {
+        renderProfile(cached);
+      }
+
+      try {
+        const q = query(collection(db, 'users'), where('slug', '==', slug), limit(1));
+        const snap = await getDocs(q);
+        if (!snap.empty) {
+          const freshProfile = snap.docs[0].data();
+          renderProfile(freshProfile);
+          return;
+        }
+      } catch (e) {
+        console.warn('No se pudo actualizar desde Firestore:', e);
+      }
+
+      if (!cached) {
+        container.classList.remove('gamer-mode');
+        container.innerHTML = `
+          <h1 class="user-name">Este enlace aún no existe</h1>
+          <p class="user-slug">rufonhub.com/${escapeHtml(slug)}</p>
+          <p class="user-bio">Este nombre de usuario está disponible. Puedes registrarlo ahora mismo.</p>
+          <a href="acceso.html" class="btn-wa-main" style="background:var(--btn-primary-bg);color:var(--btn-primary-fg);box-shadow:none;">Reclamar este enlace</a>
+        `;
+      }
+    }
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const isInv = document.body.classList.toggle('inverted');
+      document.getElementById('themeBtn').textContent = isInv ? '☀ Claro' : '☾ Oscuro';
+    });
+
+    loadSingleProfile();
+  </script>
+</body>
+</html>

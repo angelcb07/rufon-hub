@@ -6,7 +6,7 @@
   <title>Acceso | Rufon Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #e6e4de;
@@ -16,50 +16,61 @@
       --border: #c5c1b6;
       --card-bg: #efede8;
       --accent-warm: #9e733e;
+      --accent-sage: #3f6b5d;
+      --gamer-neon: #7c3aed;
+      --gamer-cyan: #0891b2;
       --btn-primary-bg: #16171a;
       --btn-primary-fg: #efede8;
     }
 
     body.inverted {
-      --bg: #0d0e11;
-      --surface: #14161b;
-      --ink: #ebe9e4;
-      --muted: #989ca6;
-      --border: #242832;
-      --card-bg: #121419;
-      --accent-warm: #d6b88c;
-      --btn-primary-bg: #ebe9e4;
-      --btn-primary-fg: #0d0e11;
+      --bg: #08090d;
+      --surface: #12151e;
+      --ink: #f3f4f8;
+      --muted: #9aa0b2;
+      --border: #232838;
+      --card-bg: #0e1017;
+      --accent-warm: #eab308;
+      --accent-sage: #22d3ee;
+      --gamer-neon: #a855f7;
+      --gamer-cyan: #22d3ee;
+      --btn-primary-bg: #f3f4f8;
+      --btn-primary-fg: #08090d;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background:
-        radial-gradient(ellipse 75% 40% at 50% -10%, rgba(214, 184, 140, 0.08), transparent),
+        radial-gradient(circle at 20% 0%, rgba(168, 85, 247, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.12), transparent 45%),
         var(--bg);
       color: var(--ink);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       min-height: 100vh;
-      padding: 20px 16px 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 40px;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .wrap { max-width: 440px; margin: 0 auto; }
-
     .top-bar {
+      width: 100%;
+      max-width: 440px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
 
-    .btn-ghost {
+    .btn-mini {
       background: var(--card-bg);
       border: 1px solid var(--border);
       color: var(--ink);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       padding: 8px 13px;
       border-radius: 10px;
@@ -67,13 +78,30 @@
       text-decoration: none;
     }
 
-    .btn-ghost:hover { border-color: var(--accent-warm); }
+    .btn-mini:hover { border-color: var(--gamer-cyan); }
 
-    .card {
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
       background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px 22px;
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      border-radius: 26px;
+      padding: 28px 24px;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        0 0 36px rgba(168, 85, 247, 0.12);
+    }
+
+    .auth-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gamer-neon), var(--gamer-cyan), var(--accent-warm));
     }
 
     .brand-row {
@@ -83,48 +111,52 @@
       margin-bottom: 18px;
     }
 
-    .logo-box {
+    .brand-badge {
       width: 34px;
       height: 34px;
-      border-radius: 9px;
-      background: var(--btn-primary-bg);
-      color: var(--btn-primary-fg);
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gamer-neon), var(--gamer-cyan));
+      color: #08090d;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
       display: grid;
       place-items: center;
-      font-weight: 800;
     }
 
-    .brand-name { font-size: 17px; font-weight: 800; }
+    .brand-name {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+    }
 
-    .tabs {
+    .mode-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 4px;
-      margin-bottom: 20px;
+      gap: 4px;
+      margin-bottom: 16px;
     }
 
-    .tab-btn {
-      background: transparent;
+    .mode-btn {
       border: none;
+      background: transparent;
       color: var(--muted);
-      font-family: inherit;
-      font-size: 13px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 13.5px;
       font-weight: 700;
-      padding: 9px;
+      padding: 9px 10px;
       border-radius: 9px;
       cursor: pointer;
     }
 
-    .tab-btn.active {
+    .mode-btn.active {
       background: var(--btn-primary-bg);
       color: var(--btn-primary-fg);
     }
-
-    h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
-    .subtitle { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
 
     .btn-google {
       width: 100%;
@@ -132,40 +164,50 @@
       border: 1px solid var(--border);
       color: var(--ink);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       padding: 11px 14px;
-      border-radius: 11px;
+      border-radius: 12px;
       cursor: pointer;
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
       gap: 9px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .btn-google:hover { border-color: var(--accent-warm); }
-    .btn-google:disabled { opacity: 0.6; cursor: wait; }
+    .btn-google:hover { border-color: var(--gamer-cyan); }
 
     .divider {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      text-align: center;
       font-size: 11.5px;
       color: var(--muted);
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
       margin-bottom: 16px;
     }
 
-    .divider::before,
-    .divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
+    .field { margin-bottom: 12px; }
 
-    .field { margin-bottom: 13px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
 
     .input, select {
       width: 100%;
@@ -175,145 +217,134 @@
       font-family: inherit;
       font-size: 13.5px;
       padding: 10px 12px;
-      border-radius: 10px;
+      border-radius: 11px;
       outline: none;
     }
 
-    .input:focus, select:focus { border-color: var(--accent-warm); }
-    .slug-preview { font-size: 11.5px; color: var(--accent-warm); font-weight: 700; margin-top: 5px; }
+    .input:focus, select:focus { border-color: var(--gamer-cyan); }
+
+    .register-only { display: none; }
+    .register-only.show { display: block; }
 
     .btn-submit {
       width: 100%;
-      background: var(--btn-primary-bg);
-      color: var(--btn-primary-fg);
+      background: linear-gradient(135deg, var(--gamer-neon), var(--gamer-cyan));
+      color: #08090d;
       border: none;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 800;
-      padding: 12px 16px;
-      border-radius: 11px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 13px 16px;
+      border-radius: 12px;
       cursor: pointer;
-      margin-top: 4px;
+      margin-top: 6px;
     }
 
-    .form-panel { display: none; }
-    .form-panel.active { display: block; }
+    .btn-guest {
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: border-color 0.14s ease;
+    }
 
-    .status-msg {
-      color: #d45b5b;
-      font-size: 12px;
+    .btn-guest:hover { border-color: var(--accent-warm); }
+
+    .msg-box {
+      font-size: 12.5px;
       font-weight: 700;
       margin-top: 10px;
-      min-height: 16px;
-      line-height: 1.4;
+      min-height: 18px;
+      color: #f87171;
     }
   </style>
 </head>
 <body class="inverted">
-  <div class="wrap">
-    <div class="top-bar">
-      <a href="index.html" class="btn-ghost">← Volver a Rufon Hub</a>
-      <button type="button" class="btn-ghost" id="themeBtn">☀ Claro</button>
+  <div class="top-bar">
+    <a href="index.html" class="btn-mini" id="backHomeLink">← Volver a Rufon Hub</a>
+    <button type="button" class="btn-mini" id="themeBtn">☀ Claro</button>
+  </div>
+
+  <main class="auth-card">
+    <div class="brand-row">
+      <div class="brand-badge">R</div>
+      <div class="brand-name">Rufon Hub</div>
     </div>
 
-    <div class="card">
-      <div class="brand-row">
-        <div class="logo-box">R</div>
-        <div class="brand-name">Rufon Hub</div>
-      </div>
+    <div class="mode-switch">
+      <button type="button" class="mode-btn active" id="tabLogin">Iniciar sesión</button>
+      <button type="button" class="mode-btn" id="tabRegister">Crear cuenta</button>
+    </div>
 
-      <div class="tabs">
-        <button type="button" class="tab-btn active" id="tabLogin">Iniciar sesión</button>
-        <button type="button" class="tab-btn" id="tabRegister">Crear cuenta</button>
-      </div>
+    <button type="button" class="btn-google" id="googleBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24">
+        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.54-1.14 2.85-2.4 3.72v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.21z"/>
+        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+      </svg>
+      <span>Continuar con Google</span>
+    </button>
 
-      <button type="button" class="btn-google" id="googleAuthBtn">
-        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
-          <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
-          <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.8s.2-2 .4-2.8L1.6 6.4C.6 8.3 0 10.1 0 12s.6 3.7 1.6 5.6l3.7-2.8z"/>
-          <path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.4 7.4 23 12 23z"/>
-        </svg>
-        <span>Continuar con Google</span>
-      </button>
+    <div class="divider">o con correo y contraseña</div>
 
-      <div class="divider">o con correo y contraseña</div>
+    <h1 class="title" id="formTitle">Bienvenido de vuelta</h1>
+    <p class="subtitle" id="formSubtitle">Entra para editar tu página, tu QR o programar tu próximo torneo.</p>
 
-      <!-- Iniciar sesión -->
-      <form class="form-panel active" id="loginForm">
-        <h1>Bienvenido de vuelta</h1>
-        <p class="subtitle">Entra para editar tu página, tu QR o programar tu próximo torneo.</p>
-
-        <div class="field">
-          <label for="loginEmail">Correo electrónico</label>
-          <input type="email" id="loginEmail" class="input" placeholder="ejemplo@correo.com" required />
-        </div>
-
-        <div class="field">
-          <label for="loginPass">Contraseña</label>
-          <input type="password" id="loginPass" class="input" placeholder="••••••••" required />
-        </div>
-
-        <button type="submit" class="btn-submit" id="loginSubmitBtn">Entrar a mi panel →</button>
-      </form>
-
-      <!-- Crear cuenta -->
-      <form class="form-panel" id="registerForm">
-        <h1>Crea tu página</h1>
-        <p class="subtitle">Configura tu enlace y entra a tu panel para personalizar tu tarjeta.</p>
-
+    <form id="authForm">
+      <div class="register-only" id="registerFields">
         <div class="field">
           <label for="regRole">Tipo de perfil</label>
           <select id="regRole">
-            <option value="gamer">Creador Gamer (torneos y alertas)</option>
-            <option value="business">Negocio / Servicio</option>
+            <option value="gamer">Creador Gamer</option>
+            <option value="business">Emprendedor / Servicio</option>
           </select>
         </div>
-
         <div class="field">
-          <label for="regName">Nombre visible</label>
-          <input type="text" id="regName" class="input" placeholder="Ej. Rufon_Tiktok" required />
+          <label for="regName">Nombre o marca</label>
+          <input type="text" id="regName" class="input" placeholder="Ej. Rufon Gaming" />
         </div>
-
         <div class="field">
-          <label for="regSlug">Usuario para tu enlace</label>
-          <input type="text" id="regSlug" class="input" placeholder="ej. rufontiktok" required />
-          <div class="slug-preview" id="slugPreview">rufonhub.com/tuusuario</div>
+          <label for="regSlug">Tu enlace (ej. rufonhub.com/tu-nombre)</label>
+          <input type="text" id="regSlug" class="input" placeholder="tu-nombre" />
         </div>
+      </div>
 
-        <div class="field">
-          <label for="regEmail">Correo electrónico</label>
-          <input type="email" id="regEmail" class="input" placeholder="tu@correo.com" required />
-        </div>
+      <div class="field">
+        <label for="emailInput">Correo electrónico</label>
+        <input type="email" id="emailInput" class="input" placeholder="ejemplo@correo.com" required />
+      </div>
 
-        <div class="field">
-          <label for="regPass">Contraseña</label>
-          <input type="password" id="regPass" class="input" placeholder="Mínimo 6 caracteres" minlength="6" required />
-        </div>
+      <div class="field">
+        <label for="passwordInput">Contraseña</label>
+        <input type="password" id="passwordInput" class="input" placeholder="••••••••" required />
+      </div>
 
-        <button type="submit" class="btn-submit" id="regSubmitBtn">Crear y abrir panel →</button>
-      </form>
-
-      <div class="status-msg" id="statusMsg"></div>
-    </div>
-  </div>
+      <button type="submit" class="btn-submit" id="submitBtn">Entrar a mi panel →</button>
+      <button type="button" class="btn-guest" id="guestBtn">Entrar como invitado →</button>
+      <div class="msg-box" id="msgBox"></div>
+    </form>
+  </main>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
       getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
-      updateProfile
+      GoogleAuthProvider,
+      signInWithPopup
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCx5ujhbEuUX8yGVKlFMfofKGHW4KgZlmI",
@@ -332,184 +363,112 @@
 
     const USERS_KEY = 'rufonhub_users_v1';
     const SESSION_KEY = 'rufonhub_session_v1';
-    const statusMsg = document.getElementById('statusMsg');
+    const GUEST_KEY = 'rufonhub_guest_mode_v1';
 
-    function setError(msg) {
-      statusMsg.style.color = '#d45b5b';
-      statusMsg.textContent = msg;
-    }
+    const params = new URLSearchParams(window.location.search);
+    const redirectUrl = params.get('redirect') || 'panel.html';
+    let isRegisterMode = params.get('modo') === 'registro';
 
     function cleanSlug(text) {
-      return String(text || '')
-        .toLowerCase()
-        .trim()
-        .replace(/[^a-z0-9_-]/g, '');
+      return String(text || '').toLowerCase().trim().replace(/[^a-z0-9_-]/g, '');
     }
 
-    function syncLocalSession(profile) {
-      const users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
-      const idx = users.findIndex(u => u.id === profile.id || u.email === profile.email);
-      if (idx >= 0) {
-        users[idx] = { ...users[idx], ...profile };
-      } else {
-        users.push(profile);
-      }
-      localStorage.setItem(USERS_KEY, JSON.stringify(users));
-      localStorage.setItem(SESSION_KEY, JSON.stringify(profile));
+    function setMode(register) {
+      isRegisterMode = register;
+      document.getElementById('tabLogin').classList.toggle('active', !register);
+      document.getElementById('tabRegister').classList.toggle('active', register);
+      document.getElementById('registerFields').classList.toggle('show', register);
+      document.getElementById('formTitle').textContent = register ? 'Crea tu página en Rufon Hub' : 'Bienvenido de vuelta';
+      document.getElementById('formSubtitle').textContent = register
+        ? 'Configura tu enlace corto, redes sociales y contacto directo.'
+        : 'Entra para editar tu página, tu QR o programar tu próximo torneo.';
+      document.getElementById('submitBtn').textContent = register ? 'Crear mi cuenta →' : 'Entrar a mi panel →';
+      document.getElementById('msgBox').textContent = '';
     }
 
-    async function ensureUserProfile(firebaseUser, extraData = {}) {
-      const ref = doc(db, 'users', firebaseUser.uid);
-      const snap = await getDoc(ref);
+    document.getElementById('tabLogin').addEventListener('click', () => setMode(false));
+    document.getElementById('tabRegister').addEventListener('click', () => setMode(true));
+    setMode(isRegisterMode);
 
+    // Botón Entrar como invitado
+    document.getElementById('guestBtn').addEventListener('click', () => {
+      sessionStorage.setItem(GUEST_KEY, '1');
+      window.location.href = params.get('redirect') || 'index.html';
+    });
+
+    async function completeAuth(fbUser, extraData = {}) {
+      sessionStorage.removeItem(GUEST_KEY);
+      const userRef = doc(db, 'users', fbUser.uid);
+      const snap = await getDoc(userRef);
+
+      let profileData;
       if (snap.exists()) {
-        const existing = snap.data();
-        syncLocalSession(existing);
-        return existing;
+        profileData = { id: fbUser.uid, ...snap.data(), ...extraData };
+      } else {
+        const baseName = extraData.name || fbUser.displayName || (fbUser.email || 'Usuario').split('@')[0];
+        const baseSlug = cleanSlug(extraData.slug || baseName) || ('user_' + fbUser.uid.slice(0, 6));
+        profileData = {
+          id: fbUser.uid,
+          email: fbUser.email || '',
+          name: baseName,
+          slug: baseSlug,
+          role: extraData.role || 'gamer',
+          bio: 'Creador en Rufon Hub.',
+          whatsapp: '',
+          avatar: fbUser.photoURL || '',
+          visibleInCatalog: true,
+          socials: [],
+          tournament: { active: false, title: '', game: '', dateTime: '' },
+          qrConfig: { enabled: false, description: '', image: '' }
+        };
+        await setDoc(userRef, profileData, { merge: true });
       }
 
-      const baseName = extraData.name || firebaseUser.displayName || firebaseUser.email.split('@')[0];
-      const baseSlug = cleanSlug(extraData.slug || baseName) || ('user_' + firebaseUser.uid.slice(0, 6));
-      const role = extraData.role || 'gamer';
+      localStorage.setItem(SESSION_KEY, JSON.stringify(profileData));
+      const users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+      const idx = users.findIndex((u) => u.id === profileData.id);
+      if (idx >= 0) users[idx] = profileData;
+      else users.push(profileData);
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
 
-      const newProfile = {
-        id: firebaseUser.uid,
-        provider: extraData.provider || 'Google',
-        accountCreated: false,
-        visibleInCatalog: true,
-        role,
-        name: baseName,
-        slug: baseSlug,
-        email: firebaseUser.email || '',
-        bio: role === 'gamer'
-          ? 'Directos, salas privadas y torneos con la comunidad.'
-          : 'Atención directa y contacto rápido.',
-        whatsapp: '51999999999',
-        avatar: firebaseUser.photoURL || '',
-        socials: [
-          { network: 'TikTok', url: 'https://tiktok.com' },
-          { network: 'Instagram', url: 'https://instagram.com' }
-        ],
-        qrConfig: {
-          enabled: false,
-          phone: '',
-          description: '',
-          image: ''
-        },
-        tournament: {
-          active: role === 'gamer',
-          title: 'Próximo Torneo de Comunidad',
-          game: 'Free Fire',
-          dateTime: '',
-          notifyHoursBefore: 2
-        }
-      };
-
-      await setDoc(ref, newProfile);
-      syncLocalSession(newProfile);
-      return newProfile;
+      window.location.href = redirectUrl;
     }
 
-    // Conectar con Google real
-    document.getElementById('googleAuthBtn').addEventListener('click', async () => {
-      if (window.location.protocol === 'file:') {
-        setError('Abre esta página con Live Server (http://localhost) o en GitHub Pages para que Google permita iniciar sesión.');
-        return;
-      }
-      const btn = document.getElementById('googleAuthBtn');
-      btn.disabled = true;
-      setError('');
-
-      try {
-        const result = await signInWithPopup(auth, googleProvider);
-        await ensureUserProfile(result.user, { provider: 'Google' });
-        window.location.href = 'panel.html';
-      } catch (err) {
-        if (err.code === 'auth/unauthorized-domain') {
-          setError('Dominio no autorizado: agrégalo en Firebase > Authentication > Settings > Dominios autorizados.');
-        } else if (err.code !== 'auth/popup-closed-by-user') {
-          setError('No se pudo conectar con Google: ' + err.message);
-        }
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
-    // Iniciar sesión con correo
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    document.getElementById('authForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const email = document.getElementById('loginEmail').value.trim();
-      const pass = document.getElementById('loginPass').value;
-      const btn = document.getElementById('loginSubmitBtn');
-      btn.disabled = true;
-      setError('');
+      const msgBox = document.getElementById('msgBox');
+      msgBox.textContent = '';
+
+      const email = document.getElementById('emailInput').value.trim();
+      const password = document.getElementById('passwordInput').value;
 
       try {
-        const cred = await signInWithEmailAndPassword(auth, email, pass);
-        await ensureUserProfile(cred.user, { provider: 'Correo' });
-        window.location.href = 'panel.html';
-      } catch (err) {
-        setError('Correo o contraseña incorrectos (o activa "Correo electrónico/contraseña" en Firebase Authentication).');
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
-    // Crear cuenta con correo
-    document.getElementById('registerForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const role = document.getElementById('regRole').value;
-      const name = document.getElementById('regName').value.trim();
-      const slug = cleanSlug(document.getElementById('regSlug').value || name);
-      const email = document.getElementById('regEmail').value.trim();
-      const pass = document.getElementById('regPass').value;
-      const btn = document.getElementById('regSubmitBtn');
-
-      if (!slug) {
-        setError('Ingresa un usuario válido para tu enlace.');
-        return;
-      }
-
-      btn.disabled = true;
-      setError('');
-
-      try {
-        const cred = await createUserWithEmailAndPassword(auth, email, pass);
-        await updateProfile(cred.user, { displayName: name });
-        await ensureUserProfile(cred.user, { provider: 'Correo', role, name, slug });
-        window.location.href = 'panel.html';
-      } catch (err) {
-        if (err.code === 'auth/email-already-in-use') {
-          setError('Ese correo ya tiene una cuenta creada.');
+        if (isRegisterMode) {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          await completeAuth(cred.user, {
+            role: document.getElementById('regRole').value,
+            name: document.getElementById('regName').value.trim(),
+            slug: cleanSlug(document.getElementById('regSlug').value)
+          });
         } else {
-          setError('No se pudo crear la cuenta: ' + err.message);
+          const cred = await signInWithEmailAndPassword(auth, email, password);
+          await completeAuth(cred.user);
         }
-      } finally {
-        btn.disabled = false;
+      } catch (err) {
+        msgBox.textContent = err.message;
       }
     });
 
-    // Tabs y tema
-    function switchTab(mode) {
-      const isLogin = mode === 'login';
-      document.getElementById('tabLogin').classList.toggle('active', isLogin);
-      document.getElementById('tabRegister').classList.toggle('active', !isLogin);
-      document.getElementById('loginForm').classList.toggle('active', isLogin);
-      document.getElementById('registerForm').classList.toggle('active', !isLogin);
-      setError('');
-    }
-
-    document.getElementById('tabLogin').addEventListener('click', () => switchTab('login'));
-    document.getElementById('tabRegister').addEventListener('click', () => switchTab('register'));
-
-    function updateSlugPreview() {
-      const manual = cleanSlug(document.getElementById('regSlug').value);
-      const fallback = cleanSlug(document.getElementById('regName').value);
-      document.getElementById('slugPreview').textContent = `rufonhub.com/${manual || fallback || 'tuusuario'}`;
-    }
-
-    document.getElementById('regName').addEventListener('input', updateSlugPreview);
-    document.getElementById('regSlug').addEventListener('input', updateSlugPreview);
+    document.getElementById('googleBtn').addEventListener('click', async () => {
+      const msgBox = document.getElementById('msgBox');
+      msgBox.textContent = '';
+      try {
+        const res = await signInWithPopup(auth, googleProvider);
+        await completeAuth(res.user);
+      } catch (err) {
+        msgBox.textContent = err.message;
+      }
+    });
 
     document.getElementById('themeBtn').addEventListener('click', () => {
       const isInv = document.body.classList.toggle('inverted');
