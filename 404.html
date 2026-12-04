@@ -56,7 +56,6 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    /* Pantalla de Bienvenida / Puerta de Acceso */
     .entry-gate {
       position: fixed;
       inset: 0;
@@ -176,7 +175,6 @@
 
     .gate-btn-guest:hover { border-color: #22d3ee; color: #ffffff; }
 
-    /* Vista del Perfil */
     .top-controls {
       width: 100%;
       max-width: 470px;
@@ -693,12 +691,24 @@
       return '';
     }
 
+    function cacheProfile(profile) {
+      if (!profile) return;
+      const users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+      const idx = users.findIndex((u) =>
+        (profile.id && u.id === profile.id) ||
+        (profile.slug && u.slug && String(u.slug).toLowerCase() === String(profile.slug).toLowerCase())
+      );
+      if (idx >= 0) users[idx] = { ...users[idx], ...profile };
+      else users.push(profile);
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    }
+
     function findCachedProfile(slug) {
-      if (loggedUser && (loggedUser.slug || '').toLowerCase() === slug) {
+      if (loggedUser && String(loggedUser.slug || '').toLowerCase() === slug) {
         return loggedUser;
       }
       const localUsers = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
-      return localUsers.find((u) => (u.slug || '').toLowerCase() === slug) || null;
+      return localUsers.find((u) => String(u.slug || '').toLowerCase() === slug) || null;
     }
 
     function renderProfile(profile) {
@@ -706,7 +716,7 @@
       const isBusiness = profile.role === 'business';
       container.classList.toggle('business-mode', isBusiness);
       container.classList.toggle('gamer-mode', !isBusiness);
-      document.title = `${profile.name} (@${profile.slug}) | Rufon Hub`;
+      document.title = `${profile.name || 'Perfil'} (@${profile.slug || ''}) | Rufon Hub`;
 
       if (profile.name) {
         document.getElementById('gateTitle').textContent = `Estás visitando a ${profile.name}`;
@@ -777,8 +787,8 @@
       container.innerHTML = `
         ${avatarHtml}
         <div class="role-pill">${roleLabel}</div>
-        <h1 class="user-name">${escapeHtml(profile.name)}</h1>
-        <div class="user-slug">rufonhub.com/${escapeHtml(profile.slug)}</div>
+        <h1 class="user-name">${escapeHtml(profile.name || 'Usuario')}</h1>
+        <div class="user-slug">rufonhub.com/${escapeHtml(profile.slug || '')}</div>
         ${locationHtml}
         ${availHtml}
         <p class="user-bio">${escapeHtml(profile.bio || '')}</p>
@@ -819,7 +829,8 @@
         const q = query(collection(db, 'users'), where('slug', '==', slug), limit(1));
         const snap = await getDocs(q);
         if (!snap.empty) {
-          const freshProfile = snap.docs[0].data();
+          const freshProfile = { id: snap.docs[0].id, ...snap.docs[0].data() };
+          cacheProfile(freshProfile);
           renderProfile(freshProfile);
           return;
         }
@@ -833,7 +844,7 @@
           <h1 class="user-name">Este enlace aún no existe</h1>
           <p class="user-slug">rufonhub.com/${escapeHtml(slug)}</p>
           <p class="user-bio">Este nombre de usuario está disponible. Puedes registrarlo ahora mismo.</p>
-          <a href="acceso.html" class="btn-wa-main" style="background:var(--btn-primary-bg);color:var(--btn-primary-fg);box-shadow:none;">Reclamar este enlace</a>
+          <a href="acceso.html?modo=registro" class="btn-wa-main" style="background:var(--btn-primary-bg);color:var(--btn-primary-fg);box-shadow:none;">Reclamar este enlace</a>
         `;
       }
     }
