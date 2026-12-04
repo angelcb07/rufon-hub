@@ -390,7 +390,6 @@
     document.getElementById('tabRegister').addEventListener('click', () => setMode(true));
     setMode(isRegisterMode);
 
-    // Botón Entrar como invitado
     document.getElementById('guestBtn').addEventListener('click', () => {
       sessionStorage.setItem(GUEST_KEY, '1');
       window.location.href = params.get('redirect') || 'index.html';
@@ -401,18 +400,27 @@
       const userRef = doc(db, 'users', fbUser.uid);
       const snap = await getDoc(userRef);
 
+      const cleanExtra = {};
+      if (extraData.role) cleanExtra.role = extraData.role;
+      if (extraData.name && extraData.name.trim()) cleanExtra.name = extraData.name.trim();
+      if (extraData.slug && cleanSlug(extraData.slug)) cleanExtra.slug = cleanSlug(extraData.slug);
+
       let profileData;
       if (snap.exists()) {
-        profileData = { id: fbUser.uid, ...snap.data(), ...extraData };
+        profileData = { id: fbUser.uid, ...snap.data(), ...cleanExtra };
+        if (Object.keys(cleanExtra).length > 0) {
+          await setDoc(userRef, cleanExtra, { merge: true });
+        }
       } else {
-        const baseName = extraData.name || fbUser.displayName || (fbUser.email || 'Usuario').split('@')[0];
-        const baseSlug = cleanSlug(extraData.slug || baseName) || ('user_' + fbUser.uid.slice(0, 6));
+        const baseName = cleanExtra.name || fbUser.displayName || (fbUser.email || 'Usuario').split('@')[0];
+        const baseSlug = cleanExtra.slug || cleanSlug(baseName) || ('user_' + fbUser.uid.slice(0, 6));
         profileData = {
           id: fbUser.uid,
           email: fbUser.email || '',
           name: baseName,
           slug: baseSlug,
-          role: extraData.role || 'gamer',
+          role: cleanExtra.role || 'gamer',
+          plan: 'free',
           bio: 'Creador en Rufon Hub.',
           whatsapp: '',
           avatar: fbUser.photoURL || '',
@@ -447,8 +455,8 @@
           const cred = await createUserWithEmailAndPassword(auth, email, password);
           await completeAuth(cred.user, {
             role: document.getElementById('regRole').value,
-            name: document.getElementById('regName').value.trim(),
-            slug: cleanSlug(document.getElementById('regSlug').value)
+            name: document.getElementById('regName').value,
+            slug: document.getElementById('regSlug').value
           });
         } else {
           const cred = await signInWithEmailAndPassword(auth, email, password);
