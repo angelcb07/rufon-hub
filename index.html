@@ -3,722 +3,1209 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rufon Hub | Creadores Gamer y Emprendedores</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Rufon Hub — Directorio de Creadores Gamer y Emprendedores</title>
   <style>
     :root {
-      --bg: #e6e4de;
-      --surface: #dcd9d0;
-      --ink: #16171a;
-      --muted: #4f525a;
-      --border: #c5c1b6;
-      --card-bg: #efede8;
-      --accent-warm: #9e733e;
-      --accent-sage: #3f6b5d;
-      --gamer-neon: #7c3aed;
-      --gamer-cyan: #0891b2;
-      --btn-primary-bg: #16171a;
-      --btn-primary-fg: #efede8;
+      --bg-main: #080c14;
+      --bg-card: #0e1420;
+      --bg-card-hover: #131b2b;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-accent: rgba(56, 189, 248, 0.35);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-cyan: #38bdf8;
+      --accent-indigo: #818cf8;
+      --accent-amber: #fbbf24;
+      --accent-green: #22c55e;
+      --accent-red: #f87171;
     }
 
-    body.inverted {
-      --bg: #08090d;
-      --surface: #12151e;
-      --ink: #f3f4f8;
-      --muted: #9aa0b2;
-      --border: #232838;
-      --card-bg: #0e1017;
-      --accent-warm: #eab308;
-      --accent-sage: #22d3ee;
-      --gamer-neon: #a855f7;
-      --gamer-cyan: #22d3ee;
-      --btn-primary-bg: #f3f4f8;
-      --btn-primary-fg: #08090d;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background:
-        radial-gradient(circle at 18% 0%, rgba(168, 85, 247, 0.16), transparent 45%),
-        radial-gradient(circle at 85% 12%, rgba(34, 211, 238, 0.12), transparent 45%),
-        var(--bg);
-      color: var(--ink);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.06), transparent 40%);
+      color: var(--text-primary);
+      line-height: 1.5;
       min-height: 100vh;
-      padding: 24px 16px 64px;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .entry-gate {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background:
-        radial-gradient(circle at 20% 15%, rgba(168, 85, 247, 0.22), transparent 48%),
-        radial-gradient(circle at 80% 85%, rgba(34, 211, 238, 0.18), transparent 48%),
-        #08090d;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .entry-gate.hidden { display: none; }
-
-    .gate-card {
-      width: 100%;
-      max-width: 430px;
-      background: #0e1017;
-      border: 1px solid rgba(168, 85, 247, 0.45);
-      border-radius: 28px;
-      padding: 32px 24px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.7),
-        0 0 40px rgba(34, 211, 238, 0.15);
-    }
-
-    .gate-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, #a855f7, #22d3ee, #eab308);
-    }
-
-    .gate-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #22d3ee;
-      background: rgba(34, 211, 238, 0.1);
-      border: 1px solid rgba(34, 211, 238, 0.3);
-      padding: 5px 13px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .gate-title {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 25px;
-      font-weight: 700;
-      color: #f3f4f8;
-      line-height: 1.2;
-      margin-bottom: 8px;
-    }
-
-    .gate-sub {
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: #9aa0b2;
-      margin-bottom: 22px;
-    }
-
-    .gate-actions {
       display: flex;
       flex-direction: column;
-      gap: 11px;
     }
 
-    .gate-btn-login {
-      display: block;
-      width: 100%;
-      background: linear-gradient(135deg, #a855f7, #22d3ee);
-      color: #08090d;
+    a {
+      color: inherit;
       text-decoration: none;
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 14px 18px;
-      border-radius: 14px;
-      transition: transform 0.14s ease, filter 0.14s ease;
     }
 
-    .gate-btn-login:hover {
-      filter: brightness(1.07);
-      transform: translateY(-1px);
-    }
-
-    .gate-btn-register {
-      display: block;
+    .container {
       width: 100%;
-      background: #141824;
-      border: 1px solid rgba(234, 179, 8, 0.55);
-      color: #eab308;
-      text-decoration: none;
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 14.5px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      padding: 13px 18px;
-      border-radius: 14px;
-      transition: transform 0.14s ease, background 0.14s ease;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
     }
 
-    .gate-btn-register:hover {
-      background: rgba(234, 179, 8, 0.12);
-      transform: translateY(-1px);
+    /* NAVBAR */
+    .navbar {
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(8, 12, 20, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
 
-    .gate-divider {
-      font-size: 11.5px;
-      color: #6b7280;
-      margin: 2px 0;
-    }
-
-    .gate-btn-guest {
-      width: 100%;
-      background: transparent;
-      border: 1px solid #232838;
-      color: #d1d5db;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 700;
-      padding: 12px 18px;
-      border-radius: 14px;
-      cursor: pointer;
-      transition: border-color 0.14s ease, color 0.14s ease;
-    }
-
-    .gate-btn-guest:hover {
-      border-color: #22d3ee;
-      color: #ffffff;
-    }
-
-    .wrap { max-width: 1040px; margin: 0 auto; }
-
-    .topbar {
+    .navbar-inner {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 32px;
+      justify-content: space-between;
+      min-height: 68px;
+      padding: 0.5rem 0;
+      gap: 1rem;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
     }
 
     .brand-dot {
       width: 12px;
       height: 12px;
-      border-radius: 4px;
-      background: linear-gradient(135deg, var(--gamer-neon), var(--gamer-cyan));
-      box-shadow: 0 0 12px var(--gamer-cyan);
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
     }
 
-    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
 
-    .btn-ghost {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 9px 14px;
-      border-radius: 10px;
+    .btn-nav {
+      padding: 0.5rem 0.95rem;
+      border-radius: 0.55rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
       cursor: pointer;
-      text-decoration: none;
+      transition: 0.2s ease;
     }
 
-    .btn-ghost:hover { border-color: var(--gamer-cyan); }
+    .btn-nav:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+    }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--gamer-neon), var(--gamer-cyan));
-      color: #08090d;
+    .btn-nav-logout {
+      border-color: rgba(248, 113, 113, 0.35);
+      color: #fca5a5;
+      background: rgba(127, 29, 29, 0.2);
+    }
+
+    .btn-nav-logout:hover {
+      border-color: rgba(248, 113, 113, 0.7);
+      background: rgba(127, 29, 29, 0.35);
+      color: #fecaca;
+    }
+
+    .btn-nav-login {
+      border-color: rgba(56, 189, 248, 0.35);
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .btn-nav-primary {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+      color: #060a12;
       border: none;
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      padding: 9px 16px;
-      border-radius: 10px;
-      cursor: pointer;
-      text-decoration: none;
     }
 
+    .btn-nav-primary:hover {
+      opacity: 0.92;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+    }
+
+    /* HERO */
     .hero {
       text-align: center;
-      max-width: 640px;
-      margin: 0 auto 28px;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 3.5rem 1.25rem 2.5rem;
     }
 
-    .hero-tag {
-      display: inline-block;
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--gamer-cyan);
-      background: rgba(34, 211, 238, 0.08);
-      border: 1px solid rgba(34, 211, 238, 0.28);
-      padding: 5px 12px;
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.95rem;
       border-radius: 999px;
-      margin-bottom: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--accent-cyan);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
     }
 
     .hero h1 {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: clamp(28px, 4.5vw, 40px);
-      font-weight: 700;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 800;
       line-height: 1.15;
-      margin-bottom: 10px;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
     }
 
     .hero p {
-      font-size: 14.5px;
-      color: var(--muted);
-      line-height: 1.6;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 650px;
+      margin: 0 auto 1.85rem;
     }
 
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .btn-cta-main {
+      padding: 0.8rem 1.6rem;
+      border-radius: 0.65rem;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+      color: #060a12;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-cta-main:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-cta-sec {
+      padding: 0.8rem 1.6rem;
+      border-radius: 0.65rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .btn-cta-sec:hover {
+      border-color: var(--border-accent);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.35rem;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    /* FILTERS & SEARCH */
     .controls-bar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 22px;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 1rem 0 1.75rem;
     }
 
-    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
 
-    .tab-btn {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8px 14px;
-      border-radius: 10px;
+    .filter-btn {
+      padding: 0.5rem 1rem;
+      border-radius: 0.6rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 600;
       cursor: pointer;
+      transition: 0.2s ease;
     }
 
-    .tab-btn.active {
-      border-color: var(--gamer-cyan);
-      color: var(--gamer-cyan);
-      background: rgba(34, 211, 238, 0.08);
+    .filter-btn.active,
+    .filter-btn:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.08);
     }
 
-    .search-input {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 13px;
-      padding: 9px 14px;
-      border-radius: 10px;
-      min-width: 240px;
+    .search-box {
+      flex: 1 1 260px;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.6rem 1rem;
+      border-radius: 0.6rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.9rem;
       outline: none;
     }
 
-    .search-input:focus { border-color: var(--gamer-cyan); }
+    .search-box input:focus {
+      border-color: var(--accent-cyan);
+    }
 
-    .grid {
+    /* CARDS GRID */
+    .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 4rem;
     }
 
     .profile-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      padding: 1.35rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: 0.2s ease;
     }
 
     .profile-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(168, 85, 247, 0.55);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
     }
 
-    .card-head {
+    /* TARJETA PRO DESTACADA */
+    .pro-card {
+      border-color: rgba(251, 191, 36, 0.45);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.06), var(--bg-card) 35%);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .pro-card:hover {
+      border-color: rgba(251, 191, 36, 0.8);
+    }
+
+    .card-header {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 0.9rem;
+      margin-bottom: 0.95rem;
     }
 
     .avatar {
       width: 56px;
       height: 56px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.24), rgba(34, 211, 238, 0.18));
-      border: 1.5px solid var(--gamer-cyan);
+      border-radius: 0.85rem;
       object-fit: cover;
-      display: grid;
-      place-items: center;
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 20px;
-      font-weight: 700;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #fff;
       flex-shrink: 0;
     }
 
-    .role-tag {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 10.5px;
+    .user-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .role-badge {
+      display: inline-block;
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--gamer-cyan);
+      letter-spacing: 0.06em;
+      color: var(--accent-cyan);
+      margin-bottom: 0.15rem;
     }
 
-    .card-name {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 17.5px;
+    .role-badge.gamer {
+      color: var(--accent-amber);
+    }
+
+    .user-name {
+      font-size: 1.05rem;
       font-weight: 700;
-      line-height: 1.2;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .card-slug {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent-warm);
+    .user-slug {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--accent-amber);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .card-bio {
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--muted);
-      margin-bottom: 14px;
+    .user-bio {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.9rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
-    .card-socials {
+    .tags-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
+      gap: 0.45rem;
+      margin-bottom: 1.15rem;
     }
 
-    .mini-soc-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--ink);
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 8px;
-      text-decoration: none;
+    .tag-pill {
+      font-size: 0.76rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.8);
+      color: #cbd5e1;
     }
 
-    .mini-soc-pill svg {
-      width: 13px;
-      height: 13px;
+    .card-footer-info {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
     }
 
     .card-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 0.65rem;
       margin-top: auto;
     }
 
-    .btn-card-view {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--ink);
-      text-align: center;
-      text-decoration: none;
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 12.5px;
+    .btn-card {
+      padding: 0.6rem 0.8rem;
+      border-radius: 0.55rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      padding: 9px 10px;
-      border-radius: 10px;
+      text-align: center;
+      transition: 0.2s ease;
     }
 
-    .btn-card-view:hover { border-color: var(--gamer-cyan); }
+    .btn-view {
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-primary);
+    }
 
-    .btn-card-wa {
-      background: #22c55e;
-      color: #051b0d;
+    .btn-view:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    .btn-wa {
+      background: var(--accent-green);
+      color: #052e16;
+    }
+
+    .btn-wa:hover {
+      filter: brightness(1.08);
+    }
+
+    /* HOW IT WORKS */
+    .steps-section {
+      border-top: 1px solid var(--border-subtle);
+      padding: 3.5rem 0;
+    }
+
+    .section-title {
       text-align: center;
-      text-decoration: none;
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 12.5px;
+      margin-bottom: 2.25rem;
+    }
+
+    .section-title h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 0.45rem;
+    }
+
+    .section-title p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .step-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.95rem;
+      padding: 1.4rem;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 0.5rem;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-cyan);
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .step-box h3 {
+      font-size: 1.02rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .step-box p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* VISTA PREVIA / MOCKUPS */
+    .preview-section {
+      border-top: 1px solid var(--border-subtle);
+      padding: 3.5rem 0;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .mockup-frame {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .mockup-frame.mockup-pro {
+      border-color: rgba(251, 191, 36, 0.5);
+    }
+
+    .mockup-topbar {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.65rem 0.9rem;
+      background: rgba(6, 10, 18, 0.9);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .mockup-topbar .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .dot.red { background: #ef4444; }
+    .dot.yellow { background: #f59e0b; }
+    .dot.green { background: #22c55e; }
+
+    .mockup-url {
+      margin-left: 0.4rem;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.9);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      flex: 1;
+      text-align: center;
+    }
+
+    .mockup-banner {
+      height: 54px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(129, 140, 248, 0.25));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--accent-amber);
+    }
+
+    .mockup-body {
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+    }
+
+    .mockup-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      margin: 0 auto 0.75rem;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #fff;
+    }
+
+    .mockup-avatar.pro {
+      margin-top: -28px;
+      border: 3px solid var(--bg-card);
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #090d16;
+    }
+
+    .mockup-body h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 0.2rem;
+    }
+
+    .mini-pro-tag {
+      font-size: 0.68rem;
+      background: rgba(251, 191, 36, 0.18);
+      color: var(--accent-amber);
+      padding: 0.15rem 0.45rem;
+      border-radius: 0.35rem;
+      vertical-align: middle;
+    }
+
+    .mockup-role {
+      display: block;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 9px 10px;
-      border-radius: 10px;
+      color: var(--accent-cyan);
+      margin-bottom: 0.65rem;
+    }
+
+    .mockup-role.gamer {
+      color: var(--accent-amber);
+    }
+
+    .mockup-bio {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.1rem;
+    }
+
+    .mockup-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .mockup-link-item {
+      padding: 0.55rem 0.85rem;
+      border-radius: 0.55rem;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.85);
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .mockup-link-item.pro {
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .mockup-link-item.wa {
+      background: rgba(34, 197, 94, 0.15);
+      border-color: rgba(34, 197, 94, 0.4);
+      color: #4ade80;
+    }
+
+    /* PRICING / PLANES */
+    .pricing-section {
+      border-top: 1px solid var(--border-subtle);
+      padding: 3.5rem 0 4rem;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .plan-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .plan-pro {
+      border-color: rgba(251, 191, 36, 0.5);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.08), var(--bg-card) 40%);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .plan-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+    }
+
+    .plan-tag.pro {
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--accent-amber);
+    }
+
+    .plan-header h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+
+    .plan-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .plan-price span {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .plan-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-bottom: 1.75rem;
+    }
+
+    .btn-plan {
+      display: block;
+      text-align: center;
+      padding: 0.75rem 1rem;
+      border-radius: 0.6rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-primary);
+      transition: 0.2s ease;
+    }
+
+    .btn-plan:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    .btn-plan-pro {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #090d16;
+      border: none;
+    }
+
+    .btn-plan-pro:hover {
+      filter: brightness(1.07);
+    }
+
+    /* FOOTER */
+    .footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border-subtle);
+      padding: 2rem 0;
+      background: rgba(6, 10, 18, 0.95);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
     }
   </style>
 </head>
-<body class="inverted">
-  <div class="entry-gate" id="entryGate">
-    <div class="gate-card">
-      <div class="gate-brand">⚡ RUFON HUB</div>
-      <h2 class="gate-title">Bienvenido a Rufon Hub</h2>
-      <p class="gate-sub">El directorio de creadores gamer y emprendedores. Elige cómo quieres ingresar:</p>
-      <div class="gate-actions">
-        <a href="acceso.html" class="gate-btn-login">Iniciar sesión</a>
-        <a href="acceso.html?modo=registro" class="gate-btn-register">Registrarse gratis</a>
-        <div class="gate-divider">o explora el directorio sin cuenta</div>
-        <button type="button" class="gate-btn-guest" id="gateGuestBtn">Continuar como invitado →</button>
-      </div>
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot"></span>
+        <span>RUFON HUB</span>
+      </a>
+      <nav class="nav-actions">
+        <a href="panel.html" class="btn-nav">Mi Panel</a>
+        <button type="button" id="authActionBtn" class="btn-nav btn-nav-logout">Cerrar sesión</button>
+        <a href="panel.html" class="btn-nav btn-nav-primary">EDITAR PERFIL</a>
+      </nav>
     </div>
-  </div>
+  </header>
 
-  <div class="wrap">
-    <header class="topbar">
-      <a href="index.html" class="brand"><span class="brand-dot"></span>RUFON HUB</a>
-      <div class="nav-actions">
-        <button type="button" class="btn-ghost" id="themeBtn">☀ Claro</button>
-        <a href="acceso.html" class="btn-ghost" id="authNavBtn">Iniciar sesión</a>
-        <a href="acceso.html?modo=registro" class="btn-primary" id="ctaNavBtn">Crear mi página</a>
-      </div>
-    </header>
-
+  <main class="container">
+    <!-- HERO -->
     <section class="hero">
-      <div class="hero-tag">⚡ DIRECTORIO OFICIAL</div>
+      <span class="hero-badge">⚡ DIRECTORIO OFICIAL</span>
       <h1>Creadores Gamer y Emprendedores en un solo lugar</h1>
-      <p>Conecta directo con tus streamers, torneos y emprendimientos favoritos con un solo enlace.</p>
+      <p>
+        Explora perfiles verificados de streamers, jugadores competitivos y proyectos independientes. Revisa sus redes, torneos y enlaces principales o contáctalos directo por WhatsApp desde un solo directorio.
+      </p>
+      <div class="hero-cta">
+        <a href="panel.html" class="btn-cta-main">Crear mi página gratis</a>
+        <a href="#directorio" class="btn-cta-sec">Explorar perfiles</a>
+      </div>
+      <div class="hero-stats">
+        <span>✓ Enlace único personalizable</span>
+        <span>✓ Modo Gamer y Emprendedor</span>
+        <span>✓ Contacto directo sin intermediarios</span>
+      </div>
     </section>
 
-    <div class="controls-bar">
-      <div class="filter-tabs">
-        <button type="button" class="tab-btn active" data-filter="all">Todos</button>
-        <button type="button" class="tab-btn" data-filter="gamer">⚡ Gamers</button>
-        <button type="button" class="tab-btn" data-filter="business">✦ Emprendedores</button>
+    <!-- FILTROS Y BUSCADOR -->
+    <section id="directorio">
+      <div class="controls-bar">
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="gamer">⚡ Gamers</button>
+          <button class="filter-btn" data-filter="emprendedor">✦ Emprendedores</button>
+        </div>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Buscar por nombre, rubro o @usuario..." />
+        </div>
       </div>
-      <input type="search" id="searchInput" class="search-input" placeholder="Buscar por nombre o @usuario..." />
+
+      <!-- TARJETAS DEL DIRECTORIO -->
+      <div class="cards-grid" id="cards-grid">
+        <!-- Tarjeta 1 (Ejemplo PRO) -->
+        <article class="profile-card pro-card" data-role="emprendedor">
+          <div>
+            <div class="card-header">
+              <div class="avatar">AC</div>
+              <div class="user-meta">
+                <span class="role-badge">✦ EMPRENDEDOR · ★ PRO</span>
+                <h3 class="user-name">Angel CB</h3>
+                <span class="user-slug">rufon-hub.com/angelcb</span>
+              </div>
+            </div>
+            <p class="user-bio">
+              Desarrollo web, comunidades gaming y proyectos digitales hechos a medida.
+            </p>
+            <div class="tags-row">
+              <span class="tag-pill">Desarrollo Web</span>
+              <span class="tag-pill">Proyectos</span>
+              <span class="tag-pill">Torneos</span>
+            </div>
+          </div>
+          <div>
+            <div class="card-footer-info">★ Perfil PRO · Lima, Perú</div>
+            <div class="card-actions">
+              <a href="perfil.html?u=angelcb" class="btn-card btn-view">Ver página</a>
+              <a href="#" class="btn-card btn-wa">WhatsApp</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tarjeta 2 -->
+        <article class="profile-card" data-role="emprendedor">
+          <div>
+            <div class="card-header">
+              <div class="avatar">RU</div>
+              <div class="user-meta">
+                <span class="role-badge">✦ EMPRENDEDOR</span>
+                <h3 class="user-name">Rufon_Tiktok</h3>
+                <span class="user-slug">rufon-hub.com/rufon_tiktok</span>
+              </div>
+            </div>
+            <p class="user-bio">
+              Contenido corto, novedades de la comunidad y enlaces oficiales en un solo lugar.
+            </p>
+            <div class="tags-row">
+              <span class="tag-pill">TikTok</span>
+              <span class="tag-pill">Contenido</span>
+              <span class="tag-pill">Comunidad</span>
+            </div>
+          </div>
+          <div>
+            <div class="card-footer-info">● Disponible para colaboraciones</div>
+            <div class="card-actions">
+              <a href="perfil.html?u=rufon_tiktok" class="btn-card btn-view">Ver página</a>
+              <a href="#" class="btn-card btn-wa">WhatsApp</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tarjeta 3 -->
+        <article class="profile-card" data-role="gamer">
+          <div>
+            <div class="card-header">
+              <div class="avatar">Á</div>
+              <div class="user-meta">
+                <span class="role-badge gamer">⚡ CREADOR GAMER</span>
+                <h3 class="user-name">Ángel Alexander Castañeda</h3>
+                <span class="user-slug">rufon-hub.com/angelcastaneda</span>
+              </div>
+            </div>
+            <p class="user-bio">
+              Directos, salas privadas, partidas competitivas y dinámicas con la comunidad.
+            </p>
+            <div class="tags-row">
+              <span class="tag-pill">TikTok</span>
+              <span class="tag-pill">Instagram</span>
+              <span class="tag-pill">Salas Privadas</span>
+            </div>
+          </div>
+          <div>
+            <div class="card-footer-info">🎮 Creador activo en Rufon Hub</div>
+            <div class="card-actions">
+              <a href="perfil.html?u=angelcastaneda" class="btn-card btn-view">Ver página</a>
+              <a href="#" class="btn-card btn-wa">WhatsApp</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section class="steps-section">
+      <div class="section-title">
+        <h2>¿Cómo funciona Rufon Hub?</h2>
+        <p>Crea tu presencia digital en minutos y comparte todo tu contenido con un solo link.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-box">
+          <span class="step-num">1</span>
+          <h3>Registra tu perfil</h3>
+          <p>Elige si eres Creador Gamer o Emprendedor, sube tu foto y define tu nombre de usuario.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">2</span>
+          <h3>Agrega tus redes y contacto</h3>
+          <p>Vincula tu TikTok, Instagram, YouTube, ubicación y botón directo a WhatsApp.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">3</span>
+          <h3>Comparte tu enlace único</h3>
+          <p>Pon tu link de Rufon Hub en tu biografía para que tus seguidores o clientes te encuentren rápido.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA PREVIA DE EJEMPLO -->
+    <section class="preview-section" id="ejemplos">
+      <div class="section-title">
+        <h2>Así se verá tu página en Rufon Hub</h2>
+        <p>Personaliza tu enlace con tu estilo gamer o emprendedor y compártelo en tu biografía.</p>
+      </div>
+
+      <div class="preview-grid">
+        <!-- Ejemplo 1: Vista previa Estándar -->
+        <div class="mockup-frame">
+          <div class="mockup-topbar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="mockup-url">rufon-hub.com/tu-usuario</span>
+          </div>
+          <div class="mockup-body">
+            <div class="mockup-avatar">TU</div>
+            <h4>Tu Nombre o Marca</h4>
+            <span class="mockup-role">✦ EMPRENDEDOR / GAMER</span>
+            <p class="mockup-bio">Descripción corta de tu proyecto, directos o catálogo de productos.</p>
+            <div class="mockup-links">
+              <div class="mockup-link-item">🎵 TikTok Oficial</div>
+              <div class="mockup-link-item">📸 Instagram</div>
+              <div class="mockup-link-item wa">💬 Contactar por WhatsApp</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ejemplo 2: Vista previa Plan PRO -->
+        <div class="mockup-frame mockup-pro">
+          <div class="mockup-topbar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="mockup-url">rufon-hub.com/creador-pro</span>
+          </div>
+          <div class="mockup-banner">★ BANNER PERSONALIZADO PRO</div>
+          <div class="mockup-body" style="padding-top: 0;">
+            <div class="mockup-avatar pro">★</div>
+            <h4>Creador Destacado <span class="mini-pro-tag">PRO</span></h4>
+            <span class="mockup-role gamer">⚡ CREADOR GAMER · PRIORIDAD</span>
+            <p class="mockup-bio">Aparece primero en el directorio, con banner propio y enlaces ilimitados.</p>
+            <div class="mockup-links">
+              <div class="mockup-link-item pro">🎮 Unirse a Sala / Torneo</div>
+              <div class="mockup-link-item pro">🛒 Tienda o Catálogo</div>
+              <div class="mockup-link-item wa">💬 WhatsApp Directo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANES GRATIS VS PRO -->
+    <section class="pricing-section" id="planes">
+      <div class="section-title">
+        <h2>Elige cómo destacar en Rufon Hub</h2>
+        <p>Empieza gratis hoy mismo o impulsa tu perfil con visibilidad prioritaria.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Plan Gratis -->
+        <div class="plan-card">
+          <div class="plan-header">
+            <span class="plan-tag">INICIAL</span>
+            <h3>Plan Gratis</h3>
+            <div class="plan-price">S/ 0 <span>/ siempre</span></div>
+            <p class="plan-desc">Todo lo esencial para tener tu enlace único y aparecer en el directorio.</p>
+          </div>
+          <ul class="plan-features">
+            <li>✓ Perfil público en el directorio</li>
+            <li>✓ Enlace único personalizable</li>
+            <li>✓ Botón directo a WhatsApp</li>
+            <li>✓ Hasta 3 etiquetas de nicho</li>
+            <li>✓ Modo Gamer o Emprendedor</li>
+          </ul>
+          <a href="panel.html" class="btn-plan">Empezar gratis</a>
+        </div>
+
+        <!-- Plan PRO -->
+        <div class="plan-card plan-pro">
+          <div class="plan-header">
+            <span class="plan-tag pro">★ DESTACADO</span>
+            <h3>Plan PRO</h3>
+            <div class="plan-price">S/ 10 <span>/ mes</span></div>
+            <p class="plan-desc">Mayor visibilidad y herramientas extra para creadores y negocios activos.</p>
+          </div>
+          <ul class="plan-features">
+            <li>★ <strong>Aparece primero</strong> en el directorio</li>
+            <li>★ Insignia <strong>PRO</strong> y borde dorado</li>
+            <li>★ Hasta 6 etiquetas y enlaces extra</li>
+            <li>★ Banner personalizado en tu perfil</li>
+            <li>★ Soporte prioritario para cambios</li>
+          </ul>
+          <a href="https://wa.me/51999999999?text=Hola,%20quiero%20activar%20el%20Plan%20PRO%20en%20Rufon%20Hub" target="_blank" rel="noopener noreferrer" class="btn-plan btn-plan-pro">
+            Activar Plan PRO
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 <strong>Rufon Hub</strong> · Directorio de Creadores y Emprendedores</div>
+      <div class="footer-links">
+        <a href="index.html">Inicio</a>
+        <a href="#directorio">Directorio</a>
+        <a href="#ejemplos">Ejemplos</a>
+        <a href="#planes">Planes</a>
+        <a href="panel.html">Mi Panel</a>
+      </div>
     </div>
+  </footer>
 
-    <main class="grid" id="cardsGrid">
-      <p style="color:var(--muted);font-size:14px;">Cargando comunidad...</p>
-    </main>
-  </div>
-
+  <!-- FILTROS, BÚSQUEDA, AUTH Y REALTIME DATABASE -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyCx5ujhbEuUX8yGVKlFMfofKGHW4KgZlmI",
-      authDomain: "rufon-hub.firebaseapp.com",
-      projectId: "rufon-hub",
-      storageBucket: "rufon-hub.firebasestorage.app",
-      messagingSenderId: "253567193781",
-      appId: "1:253567193781:web:dfe24fe0e5f1057b4424fc",
-      measurementId: "G-FC3KWN9YME"
+      apiKey: "TU_API_KEY",
+      authDomain: "TU_PROYECTO.firebaseapp.com",
+      databaseURL: "https://rufon-hub-default-rtdb.firebaseio.com",
+      projectId: "TU_PROYECTO_ID",
+      storageBucket: "TU_PROYECTO.appspot.com",
+      messagingSenderId: "TU_SENDER_ID",
+      appId: "TU_APP_ID"
     };
 
     const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const USERS_KEY = 'rufonhub_users_v1';
-    const SESSION_KEY = 'rufonhub_session_v1';
-    const GUEST_KEY = 'rufonhub_guest_mode_v1';
+    const auth = getAuth(app);
+    const db = getDatabase(app);
 
-    const SEED_PROFILES = [
-      {
-        id: 'seed-rufon',
-        name: 'Rufon_Tiktok',
-        slug: 'rufontiktok',
-        role: 'gamer',
-        bio: 'Directos, salas privadas con subs y torneos de la comunidad.',
-        whatsapp: '51999999999',
-        visibleInCatalog: true,
-        socials: [
-          { network: 'TikTok', url: 'https://tiktok.com' },
-          { network: 'Kick', url: 'https://kick.com' },
-          { network: 'Instagram', url: 'https://instagram.com' }
-        ]
-      },
-      {
-        id: 'seed-marcelo',
-        name: 'Marcelo kbro',
-        slug: 'marcelo',
-        role: 'gamer',
-        bio: 'Creación de contenido, torneos comunitarios y directos.',
-        whatsapp: '51999999999',
-        visibleInCatalog: true,
-        socials: [
-          { network: 'TikTok', url: 'https://tiktok.com' },
-          { network: 'Instagram', url: 'https://instagram.com' }
-        ]
-      }
-    ];
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const searchInput = document.getElementById('searchInput');
+    const authActionBtn = document.getElementById('authActionBtn');
+    const cardsGrid = document.getElementById('cards-grid');
 
-    const entryGate = document.getElementById('entryGate');
-    const currentUser = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
-    const isGuest = sessionStorage.getItem(GUEST_KEY) === '1';
+    function filterCards() {
+      const activeRole = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
+      const term = searchInput.value.toLowerCase().trim();
+      const cards = document.querySelectorAll('.profile-card');
 
-    if (currentUser || isGuest) {
-      entryGate.classList.add('hidden');
+      cards.forEach(card => {
+        const role = card.dataset.role || 'all';
+        const text = card.textContent.toLowerCase();
+        const matchesRole = activeRole === 'all' || role === activeRole;
+        const matchesSearch = !term || text.includes(term);
+        card.style.display = (matchesRole && matchesSearch) ? 'flex' : 'none';
+      });
     }
 
-    if (currentUser) {
-      document.getElementById('authNavBtn').textContent = 'Mi Panel';
-      document.getElementById('authNavBtn').href = 'panel.html';
-      document.getElementById('ctaNavBtn').textContent = 'Editar perfil';
-      document.getElementById('ctaNavBtn').href = 'panel.html';
-    }
-
-    document.getElementById('gateGuestBtn').addEventListener('click', () => {
-      sessionStorage.setItem(GUEST_KEY, '1');
-      entryGate.classList.add('hidden');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filterCards();
+      });
     });
 
-    const SOCIAL_SVGS = {
-      tiktok: `<svg viewBox="0 0 24 24" fill="currentColor" style="color:#fe2c55"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`,
-      instagram: `<svg viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/></svg>`,
-      youtube: `<svg viewBox="0 0 24 24" fill="#ef4444"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`,
-      kick: `<svg viewBox="0 0 24 24" fill="#53fc18"><path d="M4 3h6v5.5L15.5 3H22l-6.5 8.5L22 21h-6.5L10 15.5V21H4V3z"/></svg>`,
-      twitch: `<svg viewBox="0 0 24 24" fill="#a855f7"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>`,
-      facebook: `<svg viewBox="0 0 24 24" fill="#3b82f6"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>`,
-      default: `<svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>`
-    };
+    searchInput.addEventListener('input', filterCards);
 
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function mergeProfiles(primaryList, secondaryList) {
-      const map = new Map();
-      [...(secondaryList || []), ...(primaryList || [])].forEach((item) => {
-        if (!item) return;
-        const key = String(item.id || item.slug || item.name || Math.random()).toLowerCase();
-        map.set(key, { ...map.get(key), ...item });
-      });
-      return Array.from(map.values());
-    }
-
-    const cachedLocal = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
-    let allProfiles = cachedLocal.length ? cachedLocal : SEED_PROFILES;
-    let activeFilter = 'all';
-
-    function renderCards() {
-      const grid = document.getElementById('cardsGrid');
-      const term = document.getElementById('searchInput').value.toLowerCase().trim();
-
-      const filtered = allProfiles.filter((u) => {
-        if (u.visibleInCatalog === false) return false;
-        const matchesRole = activeFilter === 'all' || (u.role || 'gamer') === activeFilter;
-        const matchesTerm = !term ||
-          (u.name || '').toLowerCase().includes(term) ||
-          (u.slug || '').toLowerCase().includes(term);
-        return matchesRole && matchesTerm;
-      });
-
-      if (!filtered.length) {
-        grid.innerHTML = `<p style="color:var(--muted);font-size:14px;">No se encontraron perfiles con ese filtro.</p>`;
-        return;
+    // Control de sesión sin borrar datos de Realtime Database
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        authActionBtn.textContent = 'Cerrar sesión';
+        authActionBtn.classList.remove('btn-nav-login');
+        authActionBtn.classList.add('btn-nav-logout');
+      } else {
+        authActionBtn.textContent = 'Iniciar sesión';
+        authActionBtn.classList.remove('btn-nav-logout');
+        authActionBtn.classList.add('btn-nav-login');
       }
+    });
 
-      grid.innerHTML = filtered.map((u) => {
-        const isGamer = (u.role || 'gamer') !== 'business';
-        const initials = (u.name || 'R').slice(0, 2).toUpperCase();
-        const avatarHtml = u.avatar
-          ? `<img src="${escapeHtml(u.avatar)}" alt="${escapeHtml(u.name)}" class="avatar" />`
-          : `<div class="avatar">${escapeHtml(initials)}</div>`;
+    authActionBtn?.addEventListener('click', async () => {
+      if (auth.currentUser) {
+        try {
+          await signOut(auth);
+          window.location.href = 'index.html';
+        } catch (error) {
+          console.error('Error al cerrar sesión:', error);
+        }
+      } else {
+        window.location.href = 'panel.html';
+      }
+    });
 
-        const socialsHtml = (u.socials || []).slice(0, 4).map((s) => {
-          const icon = SOCIAL_SVGS[String(s.network || '').toLowerCase()] || SOCIAL_SVGS.default;
-          return `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener" class="mini-soc-pill">${icon}<span>${escapeHtml(s.network)}</span></a>`;
-        }).join('');
+    // Carga perfiles desde Realtime Database y coloca primero los que tengan isPro: true
+    async function loadProfilesFromRealtimeDB() {
+      try {
+        const snapshot = await get(ref(db, 'profiles'));
+        if (!snapshot.exists()) return;
 
-        const cleanWa = String(u.whatsapp || '51999999999').replace(/\D/g, '');
-        const waLink = `https://wa.me/${cleanWa}?text=${encodeURIComponent('Hola ' + (u.name || '') + ', te vi en Rufon Hub')}`;
+        const raw = snapshot.val();
+        const profiles = Object.entries(raw).map(([id, data]) => ({ id, ...data }));
+        if (!profiles.length) return;
 
-        return `
-          <article class="profile-card">
-            <div>
-              <div class="card-head">
-                ${avatarHtml}
-                <div>
-                  <div class="role-tag">${isGamer ? '⚡ CREADOR GAMER' : '✦ EMPRENDEDOR'}</div>
-                  <h2 class="card-name">${escapeHtml(u.name || 'Usuario')}</h2>
-                  <div class="card-slug">rufonhub.com/${escapeHtml(u.slug || '')}</div>
+        profiles.sort((a, b) => (b.isPro === true ? 1 : 0) - (a.isPro === true ? 1 : 0));
+
+        cardsGrid.innerHTML = profiles.map(p => {
+          const isPro = p.isPro === true;
+          const role = p.role === 'gamer' ? 'gamer' : 'emprendedor';
+          const initials = (p.name || 'RH').trim().slice(0, 2).toUpperCase();
+          const slug = p.slug || p.id;
+          const tags = Array.isArray(p.tags) ? p.tags.slice(0, isPro ? 6 : 3) : [];
+          const cleanWa = String(p.whatsapp || '').replace(/\D/g, '');
+
+          return `
+            <article class="profile-card ${isPro ? 'pro-card' : ''}" data-role="${role}">
+              <div>
+                <div class="card-header">
+                  <div class="avatar">${initials}</div>
+                  <div class="user-meta">
+                    <span class="role-badge ${role === 'gamer' ? 'gamer' : ''}">
+                      ${role === 'gamer' ? '⚡ CREADOR GAMER' : '✦ EMPRENDEDOR'}${isPro ? ' · ★ PRO' : ''}
+                    </span>
+                    <h3 class="user-name">${p.name || 'Creador'}</h3>
+                    <span class="user-slug">rufon-hub.com/${slug}</span>
+                  </div>
+                </div>
+                <p class="user-bio">${p.bio || 'Perfil activo en Rufon Hub.'}</p>
+                <div class="tags-row">
+                  ${tags.map(tag => `<span class="tag-pill">${tag}</span>`).join('')}
                 </div>
               </div>
-              <p class="card-bio">${escapeHtml(u.bio || '')}</p>
-              <div class="card-socials">${socialsHtml}</div>
-            </div>
-            <div class="card-actions">
-              <a href="perfil.html?u=${encodeURIComponent(u.slug || '')}" class="btn-card-view">Ver página</a>
-              <a href="${waLink}" target="_blank" rel="noopener" class="btn-card-wa">WhatsApp</a>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
+              <div>
+                <div class="card-footer-info">${isPro ? '★ Perfil PRO' : '● Perfil activo'}</div>
+                <div class="card-actions">
+                  <a href="perfil.html?u=${encodeURIComponent(slug)}" class="btn-card btn-view">Ver página</a>
+                  <a href="${cleanWa ? `https://wa.me/${cleanWa}` : '#'}" target="_blank" rel="noopener noreferrer" class="btn-card btn-wa">WhatsApp</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
 
-    async function loadCatalog() {
-      renderCards();
-      try {
-        const snap = await getDocs(collection(db, 'users'));
-        const cloudUsers = [];
-        snap.forEach((docSnap) => cloudUsers.push({ id: docSnap.id, ...docSnap.data() }));
-
-        if (cloudUsers.length) {
-          allProfiles = mergeProfiles(cloudUsers, cachedLocal);
-          localStorage.setItem(USERS_KEY, JSON.stringify(allProfiles));
-          renderCards();
-        } else if (!cachedLocal.length) {
-          allProfiles = SEED_PROFILES;
-          renderCards();
-        }
-      } catch (e) {
-        console.warn('Mostrando catálogo local / respaldo:', e);
-        renderCards();
+        filterCards();
+      } catch (err) {
+        console.error('Error cargando perfiles de Realtime Database:', err);
       }
     }
 
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeFilter = btn.dataset.filter;
-        renderCards();
-      });
-    });
-
-    document.getElementById('searchInput').addEventListener('input', renderCards);
-
-    document.getElementById('themeBtn').addEventListener('click', () => {
-      const isInv = document.body.classList.toggle('inverted');
-      document.getElementById('themeBtn').textContent = isInv ? '☀ Claro' : '☾ Oscuro';
-    });
-
-    loadCatalog();
+    loadProfilesFromRealtimeDB();
   </script>
 </body>
 </html>

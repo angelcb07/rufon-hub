@@ -183,7 +183,6 @@
       font-size: 11.5px;
       color: var(--muted);
       margin-bottom: 14px;
-      position: relative;
     }
 
     .title {
@@ -306,7 +305,7 @@
           <label for="regRole">Tipo de perfil</label>
           <select id="regRole">
             <option value="gamer">Creador Gamer</option>
-            <option value="business">Emprendedor / Servicio</option>
+            <option value="emprendedor">Emprendedor / Servicio</option>
           </select>
         </div>
         <div class="field">
@@ -314,7 +313,7 @@
           <input type="text" id="regName" class="input" placeholder="Ej. Rufon Gaming" />
         </div>
         <div class="field">
-          <label for="regSlug">Tu enlace (ej. rufonhub.com/tu-nombre)</label>
+          <label for="regSlug">Tu enlace (ej. rufon-hub.com/tu-nombre)</label>
           <input type="text" id="regSlug" class="input" placeholder="tu-nombre" />
         </div>
       </div>
@@ -335,46 +334,13 @@
     </form>
   </main>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import {
-      getAuth,
-      signInWithEmailAndPassword,
-      createUserWithEmailAndPassword,
-      GoogleAuthProvider,
-      signInWithPopup
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyCx5ujhbEuUX8yGVKlFMfofKGHW4KgZlmI",
-      authDomain: "rufon-hub.firebaseapp.com",
-      projectId: "rufon-hub",
-      storageBucket: "rufon-hub.firebasestorage.app",
-      messagingSenderId: "253567193781",
-      appId: "1:253567193781:web:dfe24fe0e5f1057b4424fc",
-      measurementId: "G-FC3KWN9YME"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const googleProvider = new GoogleAuthProvider();
-
-    const USERS_KEY = 'rufonhub_users_v1';
-    const SESSION_KEY = 'rufonhub_session_v1';
-    const GUEST_KEY = 'rufonhub_guest_mode_v1';
-
-    const params = new URLSearchParams(window.location.search);
-    const redirectUrl = params.get('redirect') || 'panel.html';
-    let isRegisterMode = params.get('modo') === 'registro';
-
-    function cleanSlug(text) {
-      return String(text || '').toLowerCase().trim().replace(/[^a-z0-9_-]/g, '');
-    }
+  <script>
+    const authParams = new URLSearchParams(window.location.search);
+    window.__rufonRedirectUrl = authParams.get('redirect') || 'panel.html';
+    window.__rufonIsRegisterMode = authParams.get('modo') === 'registro';
 
     function setMode(register) {
-      isRegisterMode = register;
+      window.__rufonIsRegisterMode = register;
       document.getElementById('tabLogin').classList.toggle('active', !register);
       document.getElementById('tabRegister').classList.toggle('active', register);
       document.getElementById('registerFields').classList.toggle('show', register);
@@ -388,58 +354,84 @@
 
     document.getElementById('tabLogin').addEventListener('click', () => setMode(false));
     document.getElementById('tabRegister').addEventListener('click', () => setMode(true));
-    setMode(isRegisterMode);
+    setMode(window.__rufonIsRegisterMode);
 
     document.getElementById('guestBtn').addEventListener('click', () => {
-      sessionStorage.setItem(GUEST_KEY, '1');
-      window.location.href = params.get('redirect') || 'index.html';
+      window.location.href = 'index.html';
     });
 
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const isInv = document.body.classList.toggle('inverted');
+      document.getElementById('themeBtn').textContent = isInv ? '☀ Claro' : '☾ Oscuro';
+    });
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      GoogleAuthProvider,
+      signInWithPopup
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import { getDatabase, ref, get, set } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCx5ujhbEuUX8yGVKlFMfofKGHW4KgZlmI",
+      authDomain: "rufon-hub.firebaseapp.com",
+      databaseURL: "https://rufon-hub-default-rtdb.firebaseio.com",
+      projectId: "rufon-hub",
+      storageBucket: "rufon-hub.firebasestorage.app",
+      messagingSenderId: "253567193781",
+      appId: "1:253567193781:web:dfe24fe0e5f1057b4424fc",
+      measurementId: "G-FC3KWN9YME"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    function cleanSlug(text) {
+      return String(text || '').toLowerCase().trim().replace(/[^a-z0-9_-]/g, '');
+    }
+
     async function completeAuth(fbUser, extraData = {}) {
-      sessionStorage.removeItem(GUEST_KEY);
-      const userRef = doc(db, 'users', fbUser.uid);
-      const snap = await getDoc(userRef);
+      const profileRef = ref(db, `profiles/${fbUser.uid}`);
+      const snap = await get(profileRef);
 
-      const cleanExtra = {};
-      if (extraData.role) cleanExtra.role = extraData.role;
-      if (extraData.name && extraData.name.trim()) cleanExtra.name = extraData.name.trim();
-      if (extraData.slug && cleanSlug(extraData.slug)) cleanExtra.slug = cleanSlug(extraData.slug);
-
-      let profileData;
-      if (snap.exists()) {
-        profileData = { id: fbUser.uid, ...snap.data(), ...cleanExtra };
-        if (Object.keys(cleanExtra).length > 0) {
-          await setDoc(userRef, cleanExtra, { merge: true });
-        }
-      } else {
-        const baseName = cleanExtra.name || fbUser.displayName || (fbUser.email || 'Usuario').split('@')[0];
-        const baseSlug = cleanExtra.slug || cleanSlug(baseName) || ('user_' + fbUser.uid.slice(0, 6));
-        profileData = {
-          id: fbUser.uid,
+      if (!snap.exists()) {
+        const baseName = extraData.name || fbUser.displayName || (fbUser.email || 'Usuario').split('@')[0];
+        const baseSlug = cleanSlug(extraData.slug || baseName) || ('user_' + fbUser.uid.slice(0, 6));
+        const profileData = {
+          uid: fbUser.uid,
           email: fbUser.email || '',
           name: baseName,
           slug: baseSlug,
-          role: cleanExtra.role || 'gamer',
-          plan: 'free',
+          role: extraData.role || 'gamer',
           bio: 'Creador en Rufon Hub.',
+          tags: [],
           whatsapp: '',
           avatar: fbUser.photoURL || '',
           visibleInCatalog: true,
+          isPro: false,
           socials: [],
-          tournament: { active: false, title: '', game: '', dateTime: '' },
+          tournament: { active: false, title: '', game: '' },
           qrConfig: { enabled: false, description: '', image: '' }
         };
-        await setDoc(userRef, profileData, { merge: true });
+        await set(profileRef, profileData);
+      } else if (extraData.name || extraData.slug || extraData.role) {
+        const current = snap.val();
+        await set(profileRef, {
+          ...current,
+          ...(extraData.role ? { role: extraData.role } : {}),
+          ...(extraData.name ? { name: extraData.name } : {}),
+          ...(extraData.slug ? { slug: cleanSlug(extraData.slug) || current.slug } : {})
+        });
       }
 
-      localStorage.setItem(SESSION_KEY, JSON.stringify(profileData));
-      const users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
-      const idx = users.findIndex((u) => u.id === profileData.id);
-      if (idx >= 0) users[idx] = profileData;
-      else users.push(profileData);
-      localStorage.setItem(USERS_KEY, JSON.stringify(users));
-
-      window.location.href = redirectUrl;
+      window.location.href = window.__rufonRedirectUrl || 'panel.html';
     }
 
     document.getElementById('authForm').addEventListener('submit', async (e) => {
@@ -451,12 +443,12 @@
       const password = document.getElementById('passwordInput').value;
 
       try {
-        if (isRegisterMode) {
+        if (window.__rufonIsRegisterMode) {
           const cred = await createUserWithEmailAndPassword(auth, email, password);
           await completeAuth(cred.user, {
             role: document.getElementById('regRole').value,
-            name: document.getElementById('regName').value,
-            slug: document.getElementById('regSlug').value
+            name: document.getElementById('regName').value.trim(),
+            slug: cleanSlug(document.getElementById('regSlug').value)
           });
         } else {
           const cred = await signInWithEmailAndPassword(auth, email, password);
@@ -476,11 +468,6 @@
       } catch (err) {
         msgBox.textContent = err.message;
       }
-    });
-
-    document.getElementById('themeBtn').addEventListener('click', () => {
-      const isInv = document.body.classList.toggle('inverted');
-      document.getElementById('themeBtn').textContent = isInv ? '☀ Claro' : '☾ Oscuro';
     });
   </script>
 </body>

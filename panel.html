@@ -398,6 +398,7 @@
     </header>
 
     <div class="layout">
+      <!-- Vista previa en vivo -->
       <aside class="preview-card gamer-style" id="previewCard">
         <div class="prev-top">
           <div id="prevAvatarWrap">
@@ -407,7 +408,7 @@
         </div>
         <div class="prev-role" id="prevRole">⚡ CREADOR GAMER</div>
         <h2 class="prev-name" id="prevName">Usuario</h2>
-        <div class="prev-slug" id="prevSlug">rufonhub.com/usuario</div>
+        <div class="prev-slug" id="prevSlug">rufon-hub.com/usuario</div>
         <a href="#" target="_blank" rel="noopener" class="prev-loc hidden-block" id="prevLocation"></a>
         <div class="prev-status hidden-block" id="prevStatus"></div>
         <p class="prev-bio" id="prevBio">Tu descripción aparecerá aquí.</p>
@@ -415,9 +416,10 @@
         <div class="prev-wa-pill" id="prevWa">📱 WhatsApp: No configurado</div>
       </aside>
 
+      <!-- Editor -->
       <section class="editor-card">
         <h1 class="editor-title">Personalizar mi tarjeta</h1>
-        <p class="editor-sub">Los cambios que guardes se sincronizan directamente en la nube (Firestore).</p>
+        <p class="editor-sub">Los cambios que guardes se sincronizan directamente en Realtime Database.</p>
 
         <form id="profileForm">
           <div class="grid-2">
@@ -425,7 +427,7 @@
               <label for="roleInput">Tipo de perfil</label>
               <select id="roleInput">
                 <option value="gamer">Creador Gamer</option>
-                <option value="business">Emprendedor / Servicio</option>
+                <option value="emprendedor">Emprendedor / Servicio</option>
               </select>
             </div>
             <div class="field" style="margin-bottom:0;">
@@ -450,6 +452,12 @@
             <textarea id="bioInput" placeholder="Cuéntale a la gente qué haces, qué juegas o qué ofreces."></textarea>
           </div>
 
+          <div class="field">
+            <label for="tagsInput">Etiquetas (separadas por coma, ej. TikTok, Torneos, Web)</label>
+            <input type="text" id="tagsInput" class="input" placeholder="TikTok, Torneos, Desarrollo Web" />
+          </div>
+
+          <!-- Bloque exclusivo para Emprendedor / Servicio -->
           <div class="section-box hidden-block" id="businessSection">
             <div class="section-header">
               <span class="section-title">✦ Catálogo, ubicación y atención (Emprendedor)</span>
@@ -468,6 +476,7 @@
             <div id="offersContainer"></div>
           </div>
 
+          <!-- Bloque exclusivo para Creador Gamer -->
           <div class="section-box hidden-block" id="gamerSection">
             <div class="section-header">
               <span class="section-title">🏆 Próximo Torneo / Directo (Gamer)</span>
@@ -527,13 +536,14 @@
   </div>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getDatabase, ref, get, set } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCx5ujhbEuUX8yGVKlFMfofKGHW4KgZlmI",
       authDomain: "rufon-hub.firebaseapp.com",
+      databaseURL: "https://rufon-hub-default-rtdb.firebaseio.com",
       projectId: "rufon-hub",
       storageBucket: "rufon-hub.firebasestorage.app",
       messagingSenderId: "253567193781",
@@ -543,15 +553,12 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
-    const db = getFirestore(app);
+    const db = getDatabase(app);
 
-    const USERS_KEY = 'rufonhub_users_v1';
-    const SESSION_KEY = 'rufonhub_session_v1';
-
-    let user = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
-    if (!user) {
-      window.location.href = 'acceso.html';
-    }
+    let currentUid = null;
+    let existingProfile = {};
+    let avatarData = '';
+    let qrImageData = '';
 
     function cleanSlug(text) {
       return String(text || '').toLowerCase().trim().replace(/[^a-z0-9_-]/g, '');
@@ -570,7 +577,7 @@
       return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(clean)}`;
     }
 
-    function compressImage(file, maxSize = 320, quality = 0.72) {
+    function compressImage(file, maxSize = 420) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (e) => {
@@ -586,7 +593,7 @@
             canvas.width = w;
             canvas.height = h;
             canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', quality));
+            resolve(canvas.toDataURL('image/webp', 0.8));
           };
           img.src = e.target.result;
         };
@@ -594,19 +601,12 @@
       });
     }
 
-    const baseId = user && (user.id || cleanSlug(user.slug) || ('user_' + Date.now()));
-    if (user && !user.id) {
-      user.id = baseId;
-    }
-
-    let avatarData = (user && user.avatar) || '';
-    let qrImageData = (user && user.qrConfig && user.qrConfig.image) || '';
-
     const roleInput = document.getElementById('roleInput');
     const nameInput = document.getElementById('nameInput');
     const slugInput = document.getElementById('slugInput');
     const whatsappInput = document.getElementById('whatsappInput');
     const bioInput = document.getElementById('bioInput');
+    const tagsInput = document.getElementById('tagsInput');
     const locationInput = document.getElementById('locationInput');
     const availabilityInput = document.getElementById('availabilityInput');
     const tourneyActiveInput = document.getElementById('tourneyActiveInput');
@@ -677,8 +677,15 @@
       return list;
     }
 
+    function collectTags() {
+      return tagsInput.value
+        .split(',')
+        .map((t) => t.trim())
+        .filter(Boolean);
+    }
+
     function syncRoleVisibility() {
-      const isBusiness = roleInput.value === 'business';
+      const isBusiness = roleInput.value === 'emprendedor';
       const businessSec = document.getElementById('businessSection');
       const gamerSec = document.getElementById('gamerSection');
 
@@ -694,16 +701,18 @@
     }
 
     function updatePreview() {
-      const isBusiness = roleInput.value === 'business';
+      const isBusiness = roleInput.value === 'emprendedor';
       const previewCard = document.getElementById('previewCard');
       previewCard.classList.toggle('business-style', isBusiness);
       previewCard.classList.toggle('gamer-style', !isBusiness);
 
-      document.getElementById('prevRole').textContent = isBusiness ? '✦ EMPRENDEDOR / SERVICIO' : '⚡ CREADOR GAMER';
+      const proSuffix = existingProfile.isPro === true ? ' · ★ PRO' : '';
+      document.getElementById('prevRole').textContent = (isBusiness ? '✦ EMPRENDEDOR / SERVICIO' : '⚡ CREADOR GAMER') + proSuffix;
+
       const nameVal = nameInput.value.trim() || 'Usuario';
       const slugVal = cleanSlug(slugInput.value) || 'usuario';
       document.getElementById('prevName').textContent = nameVal;
-      document.getElementById('prevSlug').textContent = `rufonhub.com/${slugVal}`;
+      document.getElementById('prevSlug').textContent = `rufon-hub.com/${slugVal}`;
 
       const prevLocation = document.getElementById('prevLocation');
       const locVal = locationInput.value.trim();
@@ -754,29 +763,60 @@
       document.getElementById('openPageBtn').href = `perfil.html?u=${encodeURIComponent(slugVal)}`;
     }
 
-    if (user) {
-      roleInput.value = user.role || 'gamer';
-      nameInput.value = user.name || '';
-      slugInput.value = user.slug || '';
-      whatsappInput.value = user.whatsapp || '';
-      bioInput.value = user.bio || '';
-      locationInput.value = user.location || '';
-      availabilityInput.value = user.availability || '';
-      tourneyActiveInput.checked = Boolean(user.tournament && user.tournament.active);
-      tourneyTitleInput.value = (user.tournament && user.tournament.title) || '';
-      tourneyGameInput.value = (user.tournament && user.tournament.game) || '';
-      qrEnabledInput.checked = Boolean(user.qrConfig && user.qrConfig.enabled);
-      qrTextInput.value = (user.qrConfig && user.qrConfig.description) || '';
-      catalogVisibleInput.checked = user.visibleInCatalog !== false;
+    function fillFormWithProfile(data = {}, userObj = null) {
+      existingProfile = data || {};
+      const fallbackName = (userObj && (userObj.displayName || (userObj.email ? userObj.email.split('@')[0] : ''))) || '';
 
-      (user.socials || []).forEach((s) => addSocialRow(s.network, s.url));
-      (user.offers || []).forEach((o) => addOfferRow(o.title, o.price, o.desc));
+      roleInput.value = data.role === 'business' ? 'emprendedor' : (data.role || 'gamer');
+      nameInput.value = data.name || fallbackName;
+      slugInput.value = data.slug || cleanSlug(fallbackName);
+      whatsappInput.value = data.whatsapp || '';
+      bioInput.value = data.bio || '';
+      tagsInput.value = Array.isArray(data.tags) ? data.tags.join(', ') : '';
+      locationInput.value = data.location || '';
+      availabilityInput.value = data.availability || '';
+      tourneyActiveInput.checked = Boolean(data.tournament && data.tournament.active);
+      tourneyTitleInput.value = (data.tournament && data.tournament.title) || '';
+      tourneyGameInput.value = (data.tournament && data.tournament.game) || '';
+      qrEnabledInput.checked = Boolean(data.qrConfig && data.qrConfig.enabled);
+      qrTextInput.value = (data.qrConfig && data.qrConfig.description) || '';
+      catalogVisibleInput.checked = data.visibleInCatalog !== false;
+
+      avatarData = data.avatar || '';
+      qrImageData = (data.qrConfig && data.qrConfig.image) || '';
+
+      socialsContainer.innerHTML = '';
+      offersContainer.innerHTML = '';
+      (data.socials || []).forEach((s) => addSocialRow(s.network, s.url));
+      (data.offers || []).forEach((o) => addOfferRow(o.title, o.price, o.desc));
+
+      syncRoleVisibility();
     }
 
-    syncRoleVisibility();
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      currentUid = user.uid;
+      const statusMsg = document.getElementById('statusMsg');
+      statusMsg.style.color = 'var(--gamer-cyan)';
+      statusMsg.textContent = 'Cargando tu perfil desde la nube...';
+
+      try {
+        const snap = await get(ref(db, `profiles/${currentUid}`));
+        fillFormWithProfile(snap.exists() ? snap.val() : {}, user);
+        statusMsg.style.color = '#22c55e';
+        statusMsg.textContent = snap.exists() ? '✓ Perfil cargado' : 'Completa tu perfil y guarda en la nube';
+      } catch (err) {
+        statusMsg.style.color = '#f87171';
+        statusMsg.textContent = 'Error al cargar perfil: ' + err.message;
+      }
+    });
 
     roleInput.addEventListener('change', syncRoleVisibility);
-    [nameInput, slugInput, whatsappInput, bioInput, locationInput, availabilityInput].forEach((el) => {
+    [nameInput, slugInput, whatsappInput, bioInput, tagsInput, locationInput, availabilityInput].forEach((el) => {
       el.addEventListener('input', updatePreview);
     });
 
@@ -788,14 +828,14 @@
 
     document.getElementById('avatarFileInput').addEventListener('change', async (e) => {
       if (e.target.files && e.target.files[0]) {
-        avatarData = await compressImage(e.target.files[0], 300, 0.72);
+        avatarData = await compressImage(e.target.files[0], 360);
         updatePreview();
       }
     });
 
     document.getElementById('qrFileInput').addEventListener('change', async (e) => {
       if (e.target.files && e.target.files[0]) {
-        qrImageData = await compressImage(e.target.files[0], 360, 0.75);
+        qrImageData = await compressImage(e.target.files[0], 420);
       }
     });
 
@@ -811,30 +851,30 @@
 
     document.getElementById('profileForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!currentUid) return;
+
       const statusMsg = document.getElementById('statusMsg');
       const saveBtn = document.getElementById('saveBtn');
       saveBtn.disabled = true;
       statusMsg.style.color = 'var(--gamer-cyan)';
-      statusMsg.textContent = 'Guardando en la nube...';
+      statusMsg.textContent = 'Guardando en Realtime Database...';
 
-      const isBusiness = roleInput.value === 'business';
-      const finalSlug = cleanSlug(slugInput.value) || ('perfil_' + Date.now());
-      const finalId = String((user && user.id) || finalSlug);
-
-      const updated = {
-        ...user,
-        id: finalId,
+      const isBusiness = roleInput.value === 'emprendedor';
+      const profilePayload = {
+        uid: currentUid,
         role: roleInput.value,
         name: nameInput.value.trim(),
-        slug: finalSlug,
+        slug: cleanSlug(slugInput.value) || currentUid,
         whatsapp: whatsappInput.value.replace(/\D/g, ''),
         bio: bioInput.value.trim(),
+        tags: collectTags(),
         location: isBusiness ? locationInput.value.trim() : '',
         availability: isBusiness ? availabilityInput.value.trim() : '',
         offers: isBusiness ? collectOffers() : [],
         avatar: avatarData,
         socials: collectSocials(),
         visibleInCatalog: catalogVisibleInput.checked,
+        isPro: existingProfile.isPro === true,
         updatedAt: Date.now(),
         tournament: {
           active: !isBusiness && tourneyActiveInput.checked,
@@ -849,22 +889,14 @@
       };
 
       try {
-        await setDoc(doc(db, 'users', finalId), updated, { merge: true });
-        user = updated;
-        localStorage.setItem(SESSION_KEY, JSON.stringify(updated));
-
-        const users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
-        const idx = users.findIndex((u) => u.id === updated.id || (u.slug && u.slug === updated.slug));
-        if (idx >= 0) users[idx] = updated;
-        else users.push(updated);
-        localStorage.setItem(USERS_KEY, JSON.stringify(users));
-
+        await set(ref(db, `profiles/${currentUid}`), profilePayload);
+        existingProfile = profilePayload;
         updatePreview();
         statusMsg.style.color = '#22c55e';
-        statusMsg.textContent = '✓ Cambios guardados correctamente en la nube';
+        statusMsg.textContent = '✓ Cambios guardados en Realtime Database';
       } catch (err) {
         statusMsg.style.color = '#f87171';
-        statusMsg.textContent = 'Error al guardar en Firestore: ' + err.message;
+        statusMsg.textContent = 'Error al guardar: ' + err.message;
       } finally {
         saveBtn.disabled = false;
       }
@@ -872,8 +904,7 @@
 
     document.getElementById('logoutBtn').addEventListener('click', async () => {
       await signOut(auth).catch(() => {});
-      localStorage.removeItem(SESSION_KEY);
-      window.location.href = 'acceso.html';
+      window.location.href = 'index.html';
     });
 
     document.getElementById('themeBtn').addEventListener('click', () => {
