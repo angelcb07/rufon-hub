@@ -307,7 +307,6 @@
       transform: translateY(-2px);
     }
 
-    /* TARJETA PRO DESTACADA */
     .pro-card {
       border-color: rgba(251, 191, 36, 0.45);
       background: linear-gradient(180deg, rgba(251, 191, 36, 0.06), var(--bg-card) 35%);
@@ -805,7 +804,7 @@
       </a>
       <nav class="nav-actions">
         <a href="panel.html" class="btn-nav">Mi Panel</a>
-        <button type="button" id="authActionBtn" class="btn-nav btn-nav-logout">Cerrar sesión</button>
+        <button type="button" id="authActionBtn" class="btn-nav btn-nav-login">Iniciar sesión</button>
         <a href="panel.html" class="btn-nav btn-nav-primary">EDITAR PERFIL</a>
       </nav>
     </div>
@@ -820,7 +819,7 @@
         Explora perfiles verificados de streamers, jugadores competitivos y proyectos independientes. Revisa sus redes, torneos y enlaces principales o contáctalos directo por WhatsApp desde un solo directorio.
       </p>
       <div class="hero-cta">
-        <a href="panel.html" class="btn-cta-main">Crear mi página gratis</a>
+        <a href="acceso.html?modo=registro" class="btn-cta-main">Crear mi página gratis</a>
         <a href="#directorio" class="btn-cta-sec">Explorar perfiles</a>
       </div>
       <div class="hero-stats">
@@ -834,9 +833,9 @@
     <section id="directorio">
       <div class="controls-bar">
         <div class="filter-tabs">
-          <button class="filter-btn active" data-filter="all">Todos</button>
-          <button class="filter-btn" data-filter="gamer">⚡ Gamers</button>
-          <button class="filter-btn" data-filter="emprendedor">✦ Emprendedores</button>
+          <button type="button" class="filter-btn active" data-filter="all">Todos</button>
+          <button type="button" class="filter-btn" data-filter="gamer">⚡ Gamers</button>
+          <button type="button" class="filter-btn" data-filter="emprendedor">✦ Emprendedores</button>
         </div>
         <div class="search-box">
           <input type="text" id="searchInput" placeholder="Buscar por nombre, rubro o @usuario..." />
@@ -845,7 +844,6 @@
 
       <!-- TARJETAS DEL DIRECTORIO -->
       <div class="cards-grid" id="cards-grid">
-        <!-- Tarjeta 1 (Ejemplo PRO) -->
         <article class="profile-card pro-card" data-role="emprendedor">
           <div>
             <div class="card-header">
@@ -874,7 +872,6 @@
           </div>
         </article>
 
-        <!-- Tarjeta 2 -->
         <article class="profile-card" data-role="emprendedor">
           <div>
             <div class="card-header">
@@ -903,7 +900,6 @@
           </div>
         </article>
 
-        <!-- Tarjeta 3 -->
         <article class="profile-card" data-role="gamer">
           <div>
             <div class="card-header">
@@ -967,7 +963,6 @@
       </div>
 
       <div class="preview-grid">
-        <!-- Ejemplo 1: Vista previa Estándar -->
         <div class="mockup-frame">
           <div class="mockup-topbar">
             <span class="dot red"></span>
@@ -988,7 +983,6 @@
           </div>
         </div>
 
-        <!-- Ejemplo 2: Vista previa Plan PRO -->
         <div class="mockup-frame mockup-pro">
           <div class="mockup-topbar">
             <span class="dot red"></span>
@@ -1020,7 +1014,6 @@
       </div>
 
       <div class="pricing-grid">
-        <!-- Plan Gratis -->
         <div class="plan-card">
           <div class="plan-header">
             <span class="plan-tag">INICIAL</span>
@@ -1035,10 +1028,9 @@
             <li>✓ Hasta 3 etiquetas de nicho</li>
             <li>✓ Modo Gamer o Emprendedor</li>
           </ul>
-          <a href="panel.html" class="btn-plan">Empezar gratis</a>
+          <a href="acceso.html?modo=registro" class="btn-plan">Empezar gratis</a>
         </div>
 
-        <!-- Plan PRO -->
         <div class="plan-card plan-pro">
           <div class="plan-header">
             <span class="plan-tag pro">★ DESTACADO</span>
@@ -1077,18 +1069,19 @@
 
   <!-- FILTROS, BÚSQUEDA, AUTH Y REALTIME DATABASE -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-    import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
 
     const firebaseConfig = {
-      apiKey: "TU_API_KEY",
-      authDomain: "TU_PROYECTO.firebaseapp.com",
+      apiKey: "AIzaSyCx5ujhbEuUX8yGVKlFMfofKGHW4KgZlmI",
+      authDomain: "rufon-hub.firebaseapp.com",
       databaseURL: "https://rufon-hub-default-rtdb.firebaseio.com",
-      projectId: "TU_PROYECTO_ID",
-      storageBucket: "TU_PROYECTO.appspot.com",
-      messagingSenderId: "TU_SENDER_ID",
-      appId: "TU_APP_ID"
+      projectId: "rufon-hub",
+      storageBucket: "rufon-hub.firebasestorage.app",
+      messagingSenderId: "253567193781",
+      appId: "1:253567193781:web:dfe24fe0e5f1057b4424fc",
+      measurementId: "G-FC3KWN9YME"
     };
 
     const app = initializeApp(firebaseConfig);
@@ -1099,6 +1092,15 @@
     const searchInput = document.getElementById('searchInput');
     const authActionBtn = document.getElementById('authActionBtn');
     const cardsGrid = document.getElementById('cards-grid');
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
 
     function filterCards() {
       const activeRole = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
@@ -1124,8 +1126,9 @@
 
     searchInput.addEventListener('input', filterCards);
 
-    // Control de sesión sin borrar datos de Realtime Database
+    // Control de sesión en catálogo público (nunca redirige al cargar index.html)
     onAuthStateChanged(auth, (user) => {
+      if (!authActionBtn) return;
       if (user) {
         authActionBtn.textContent = 'Cerrar sesión';
         authActionBtn.classList.remove('btn-nav-login');
@@ -1141,12 +1144,12 @@
       if (auth.currentUser) {
         try {
           await signOut(auth);
-          window.location.href = 'index.html';
+          window.location.href = 'acceso.html';
         } catch (error) {
           console.error('Error al cerrar sesión:', error);
         }
       } else {
-        window.location.href = 'panel.html';
+        window.location.href = 'acceso.html';
       }
     });
 
@@ -1157,7 +1160,10 @@
         if (!snapshot.exists()) return;
 
         const raw = snapshot.val();
-        const profiles = Object.entries(raw).map(([id, data]) => ({ id, ...data }));
+        const profiles = Object.entries(raw)
+          .map(([id, data]) => ({ id, ...(data || {}) }))
+          .filter(p => p.visibleInCatalog !== false);
+
         if (!profiles.length) return;
 
         profiles.sort((a, b) => (b.isPro === true ? 1 : 0) - (a.isPro === true ? 1 : 0));
@@ -1165,34 +1171,41 @@
         cardsGrid.innerHTML = profiles.map(p => {
           const isPro = p.isPro === true;
           const role = p.role === 'gamer' ? 'gamer' : 'emprendedor';
-          const initials = (p.name || 'RH').trim().slice(0, 2).toUpperCase();
-          const slug = p.slug || p.id;
+          const nameSafe = escapeHtml(p.name || 'Creador');
+          const initials = escapeHtml((p.name || 'RH').trim().slice(0, 2).toUpperCase());
+          const slugRaw = String(p.slug || p.id).trim();
+          const slugSafe = escapeHtml(slugRaw);
+          const bioSafe = escapeHtml(p.bio || 'Perfil activo en Rufon Hub.');
           const tags = Array.isArray(p.tags) ? p.tags.slice(0, isPro ? 6 : 3) : [];
           const cleanWa = String(p.whatsapp || '').replace(/\D/g, '');
+          const waHref = cleanWa ? `https://wa.me/${cleanWa}` : '#';
+          const avatarHtml = p.avatar && /^https?:\/\//i.test(p.avatar)
+            ? `<img src="${escapeHtml(p.avatar)}" alt="${nameSafe}" class="avatar" />`
+            : `<div class="avatar">${initials}</div>`;
 
           return `
             <article class="profile-card ${isPro ? 'pro-card' : ''}" data-role="${role}">
               <div>
                 <div class="card-header">
-                  <div class="avatar">${initials}</div>
+                  ${avatarHtml}
                   <div class="user-meta">
                     <span class="role-badge ${role === 'gamer' ? 'gamer' : ''}">
                       ${role === 'gamer' ? '⚡ CREADOR GAMER' : '✦ EMPRENDEDOR'}${isPro ? ' · ★ PRO' : ''}
                     </span>
-                    <h3 class="user-name">${p.name || 'Creador'}</h3>
-                    <span class="user-slug">rufon-hub.com/${slug}</span>
+                    <h3 class="user-name">${nameSafe}</h3>
+                    <span class="user-slug">rufon-hub.com/${slugSafe}</span>
                   </div>
                 </div>
-                <p class="user-bio">${p.bio || 'Perfil activo en Rufon Hub.'}</p>
+                <p class="user-bio">${bioSafe}</p>
                 <div class="tags-row">
-                  ${tags.map(tag => `<span class="tag-pill">${tag}</span>`).join('')}
+                  ${tags.map(tag => `<span class="tag-pill">${escapeHtml(tag)}</span>`).join('')}
                 </div>
               </div>
               <div>
                 <div class="card-footer-info">${isPro ? '★ Perfil PRO' : '● Perfil activo'}</div>
                 <div class="card-actions">
-                  <a href="perfil.html?u=${encodeURIComponent(slug)}" class="btn-card btn-view">Ver página</a>
-                  <a href="${cleanWa ? `https://wa.me/${cleanWa}` : '#'}" target="_blank" rel="noopener noreferrer" class="btn-card btn-wa">WhatsApp</a>
+                  <a href="perfil.html?u=${encodeURIComponent(slugRaw)}" class="btn-card btn-view">Ver página</a>
+                  <a href="${waHref}" ${cleanWa ? 'target="_blank" rel="noopener noreferrer"' : ''} class="btn-card btn-wa">WhatsApp</a>
                 </div>
               </div>
             </article>
